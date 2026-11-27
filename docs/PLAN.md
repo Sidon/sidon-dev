@@ -103,7 +103,7 @@ Regras:
 
 O `sidon.dev` hoje usa os nameservers da Netlify (NS1). O site novo fica na URL `*.workers.dev` durante o desenvolvimento, e o domínio só troca de site no lançamento (etapa 8).
 
-- [ ] Backup do site atual: baixar o último deploy na Netlify para `ltd_/site-antigo/`
+- [x] Backup do site atual: o código-fonte (Hugo) está no repositório `scommandline/cl-docsy`, commit `0262227` (o mesmo publicado na Netlify); cópia local em `ltd_/site-antigo/`
 - [ ] Criar a zona `sidon.dev` na Cloudflare (plano Free) e conferir os registros importados; manter `sidon.dev` e `www` apontando para a Netlify por enquanto
 - [ ] Na Squarespace, trocar os nameservers para os da Cloudflare
 - [ ] Confirmar a propagação (`dig NS sidon.dev`) e que o site antigo continua respondendo com HTTPS
