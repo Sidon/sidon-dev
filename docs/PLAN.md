@@ -96,8 +96,8 @@ Regras:
 - [x] Regra de lint que impede `core/` de importar `astro:*`, `adapters/` ou `ui/`, com um teste provando que ela falha
 - [x] Vitest configurado para o `core/` e um teste trivial
 - [x] GitHub Actions: `astro check`, lint, testes e build em cada push e PR
-- [ ] Deploy na Cloudflare conectado ao GitHub: produção na `main`, preview por branch/PR
-- [ ] Página "hello world" acessível na URL da Cloudflare
+- [x] Deploy na Cloudflare conectado ao GitHub: produção na `main`, preview por branch/PR
+- [x] Página "hello world" acessível na URL da Cloudflare: https://sidon-dev.sidoncd.workers.dev
 
 ### Migração do DNS para a Cloudflare (sem tirar o site atual do ar)
 
