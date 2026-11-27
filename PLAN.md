@@ -1,0 +1,225 @@
+# sidon-dev: plano de execução
+
+Status: rascunho · Última atualização: 2026-11-27
+
+Site pessoal com currículo e blog, com visual inspirado no VS Code (tema High Contrast Dark). Este arquivo define **o que** será feito, **em que ordem** e **como saber que cada etapa terminou**.
+
+## Decisões já tomadas
+
+| Tema | Decisão | Motivo |
+|---|---|---|
+| Framework | Astro (saída estática), TypeScript strict | Conteúdo em Markdown, zero JS por padrão, Content Collections tipadas |
+| Interatividade | Ilhas pequenas (JS puro ou Preact) só onde precisa | Abas, Explorer, Command Palette, busca |
+| Estilo | CSS puro com variáveis (design tokens) | O tema HC cabe em poucos tokens; controle total de bordas e foco |
+| Ícones | `@vscode/codicons` (MIT) | Mesmo vocabulário visual do VS Code |
+| Código | Shiki (nativo do Astro) | Realce de sintaxe no build |
+| Busca | Pagefind | Estática, roda no navegador, sem custo |
+| Hospedagem | Cloudflare (Workers com static assets) | Banda ilimitada no plano gratuito, uso comercial permitido, domínio a preço de custo, base para o chat RAG da fase 2 |
+| Publicação de posts | Arquivo `.md` no repositório + `git push` | Sem banco de dados e sem CMS; escrever no próprio VS Code |
+| Idiomas | PT e EN | Currículo já existe nas duas línguas; tradução de posts é opcional |
+| Arquitetura | Hexagonal leve (ver seção abaixo) | Regras de conteúdo testáveis sem o Astro; base pronta para o backend da fase 2 |
+
+## Arquitetura
+
+O site é, na maior parte, conteúdo estático, então a arquitetura hexagonal entra **na medida em que há regra para isolar**: sem container de DI e sem uma classe de caso de uso por página.
+
+```
+src/
+├── core/                  # TypeScript puro: não importa nada de astro:*, nem de adapters/ ou ui/
+│   ├── domain/            # Tipos e invariantes: Post, Experience, Project, Locale, Tag
+│   ├── ports/             # Interfaces: ContentRepository (e, na fase 2, VectorStore, LlmClient)
+│   └── services/          # Regras: publicados vs. rascunhos, ordenação, tempo de leitura,
+│                          #   árvore do Explorer, posts relacionados, página equivalente em outro idioma
+├── adapters/
+│   └── content/           # AstroContentRepository (usa astro:content)
+│                          # InMemoryContentRepository (usado nos testes)
+├── ui/                    # Adaptadores de entrada: layouts, componentes, ilhas interativas
+├── pages/                 # Rotas do Astro = composition root: instanciam o adapter e chamam o core
+└── content/               # Arquivos .md (exigência do Astro)
+```
+
+Regras:
+
+- A dependência aponta sempre para dentro: `pages` → `ui` / `adapters` → `core`. O `core` não conhece ninguém.
+- A regra é garantida por lint (`eslint-plugin-boundaries` ou `no-restricted-imports`), não só por convenção.
+- Tudo em `core/` é testado com Vitest usando o `InMemoryContentRepository`, sem subir o Astro.
+- Componentes de UI não aplicam regra de negócio: recebem dados prontos do core.
+- Na fase 2 (chat RAG), o Worker segue o mesmo desenho, com portas `VectorStore`, `Embeddings` e `LlmClient` e adaptadores para Vectorize, Workers AI ou API externa.
+
+## Regras de trabalho
+
+- Uma etapa por vez. Cada etapa é mostrada, aprovada e commitada separadamente.
+- Toda etapa termina com o mesmo gate, tudo verde:
+  `pnpm astro check` · `pnpm lint` · `pnpm test` · `pnpm build` · preview publicado e revisado.
+- Visual inspirado no VS Code, sem usar logo, nome ou marca da Microsoft.
+- Nenhum nome interno de projeto, sistema ou ferramenta de cliente aparece no site (mesma regra do currículo).
+- Acessibilidade não é etapa final: contraste, foco visível e navegação por teclado valem desde a etapa 2.
+
+## Onde estamos
+
+| Etapa | Estado |
+|---|---|
+| 0. Decisões e preparação | Pendente |
+| 1. Fundação e deploy | Pendente |
+| 2. Design system e shell da IDE | Pendente |
+| 3. Conteúdo do currículo | Pendente |
+| 4. Blog | Pendente |
+| 5. Interatividade de IDE | Pendente |
+| 6. SEO e compartilhamento | Pendente |
+| 7. Qualidade e testes | Pendente |
+| 8. Lançamento | Pendente |
+| 9. Fase 2: chat RAG sobre o currículo | Futuro |
+
+---
+
+## Etapa 0: decisões e preparação
+
+**Objetivo:** fechar o que bloqueia as próximas etapas.
+
+- [ ] Escolher o domínio (ex.: `sidon.dev`) e registrar no Cloudflare Registrar
+- [ ] Nome e visibilidade do repositório no GitHub
+- [ ] Idioma padrão do site (PT ou EN) e estratégia de URL (`/` + `/en`, ou `/pt` + `/en`)
+- [ ] Resolver pendências do currículo: data de início na Petrobras, datas da Desktop Telecom, data de fim na Rause
+- [ ] Foto de perfil e links públicos (LinkedIn, GitHub, e-mail de contato público)
+- [ ] Definir 2 ou 3 ideias de primeiros posts
+
+**Pronto quando:** todas as caixas acima marcadas.
+
+## Etapa 1: fundação e deploy
+
+**Objetivo:** projeto vazio, mas publicado e com CI desde o primeiro dia.
+
+- [ ] `git init`, `.gitignore`, `README.md`
+- [ ] Projeto Astro com TypeScript strict, gerenciador `pnpm`, versão de Node fixada (`.nvmrc` / `engines`)
+- [ ] ESLint + Prettier (com plugin do Astro)
+- [ ] Estrutura de pastas da seção "Arquitetura" (`core/`, `adapters/`, `ui/`)
+- [ ] Regra de lint que impede `core/` de importar `astro:*`, `adapters/` ou `ui/`, com um teste provando que ela falha
+- [ ] Vitest configurado para o `core/` e um teste trivial
+- [ ] GitHub Actions: `astro check`, lint, testes e build em cada push e PR
+- [ ] Deploy na Cloudflare conectado ao GitHub: produção na `main`, preview por branch/PR
+- [ ] Página "hello world" acessível na URL da Cloudflare
+
+**Pronto quando:** um push na `main` publica o site automaticamente e o CI está verde.
+
+## Etapa 2: design system e shell da IDE
+
+**Objetivo:** o "esqueleto" visual do VS Code HC, ainda com conteúdo fictício.
+
+- [ ] Tokens em CSS: cores HC (fundo `#000`, borda `#6FC3DF`, ativo/foco `#F38518`, link `#21A6FF`, texto `#FFF`), tipografia, espaçamentos
+- [ ] Fontes: monoespaçada (Cascadia Code ou JetBrains Mono) e sans-serif do sistema
+- [ ] Layout base com as regiões:
+  - Barra de título (nome do site, busca)
+  - Activity bar (Explorer, Busca, Blog, Contato)
+  - Sidebar (Explorer + painéis "Outline" e "Timeline")
+  - Barra de abas + breadcrumb
+  - Área do editor
+  - Status bar
+- [ ] Responsivo: em telas pequenas, activity bar vai para baixo e sidebar vira drawer
+- [ ] Foco visível em todos os elementos interativos, link "pular para o conteúdo"
+- [ ] Página de estilo interna (`/_styleguide`, fora do sitemap) para revisar os componentes
+
+**Pronto quando:** o shell funciona em desktop e celular, navegável só por teclado, e passa no axe sem erros.
+
+## Etapa 3: conteúdo do currículo
+
+**Objetivo:** o currículo inteiro dentro do site, em PT e EN.
+
+- [ ] Tipos de domínio em `core/domain` e a porta `ContentRepository` em `core/ports`
+- [ ] Content Collections com schema Zod: `experience`, `projects`, `education`, `certifications`, `publications`
+- [ ] `AstroContentRepository` (mapeia as coleções para os tipos de domínio) e `InMemoryContentRepository` (testes)
+- [ ] Migrar o conteúdo de `curriculo_linkedin_sidon_duarte_en.md` (e da versão PT) para arquivos separados
+- [ ] Páginas: `sobre.md` (home), `experiencia/<empresa>`, `projetos/<projeto>`, `formacao`, `skills` (renderizado como `skills.json`)
+- [ ] Explorer gerado por um serviço do `core` a partir do repositório (não escrito à mão), com testes
+- [ ] Troca de idioma na status bar, mantendo a página equivalente
+- [ ] Botão para baixar o currículo em PDF (gerado ou estático)
+
+**Pronto quando:** todo o conteúdo do currículo está navegável nos dois idiomas, sem link quebrado.
+
+## Etapa 4: blog
+
+**Objetivo:** publicar um artigo é criar um `.md` e dar push.
+
+- [ ] Coleção `blog` com schema: `title`, `description`, `pubDate`, `updatedDate?`, `tags`, `lang`, `draft`, `translationOf?`
+- [ ] Serviços no `core`, com testes: filtro de rascunhos, ordenação, agrupamento por tag e por ano, tempo de leitura, posts relacionados
+- [ ] Rascunhos (`draft: true`) aparecem em dev e nunca em produção
+- [ ] Listagem do blog (mais recentes primeiro), página do post, páginas por tag
+- [ ] Tempo de leitura e contagem de palavras exibidos na status bar
+- [ ] Explorer mostra `blog/<ano>/<post>.md`; painel "Timeline" mostra os últimos posts
+- [ ] Realce de código com tema HC e botão de copiar
+- [ ] Suporte a MDX e diagramas Mermaid
+- [ ] RSS (`/rss.xml`) por idioma
+- [ ] Template de post (`docs/post-template.md`) e um post de exemplo
+
+**Pronto quando:** um post novo criado a partir do template aparece na listagem, no RSS e no Explorer após o deploy.
+
+## Etapa 5: interatividade de IDE
+
+**Objetivo:** o site se comporta como uma IDE, sem prejudicar quem só quer ler.
+
+- [ ] Árvore do Explorer com pastas que abrem e fecham (estado salvo em `localStorage`)
+- [ ] Abas: abrir, fechar e trocar; cada aba é uma URL real (funciona sem JS)
+- [ ] Alternar entre "Preview" (renderizado) e "Source" (Markdown cru com realce)
+- [ ] Command Palette (`Ctrl+P` / `Ctrl+K`) para pular para qualquer página ou post
+- [ ] Busca com Pagefind no painel de busca da activity bar
+- [ ] Atalhos documentados em um painel de ajuda (`?`)
+
+**Pronto quando:** o site é usável de ponta a ponta só pelo teclado e continua funcionando com JS desativado (navegação por links).
+
+## Etapa 6: SEO e compartilhamento
+
+**Objetivo:** o site aparece bem no Google e no LinkedIn.
+
+- [ ] Metatags por página (título, descrição, canonical)
+- [ ] `hreflang` entre as versões PT e EN
+- [ ] Sitemap (`@astrojs/sitemap`) e `robots.txt`
+- [ ] OG images geradas por post (satori) no visual HC
+- [ ] Dados estruturados: `Person` na home, `BlogPosting` nos posts
+- [ ] Página 404 no estilo "file not found"
+
+**Pronto quando:** o preview do link no LinkedIn mostra a imagem e o texto corretos, e o validador de dados estruturados não aponta erros.
+
+## Etapa 7: qualidade e testes
+
+**Objetivo:** garantir que o site continue bom a cada post novo.
+
+- [ ] Playwright: testes de fumaça (home, um post, troca de idioma, Command Palette, busca)
+- [ ] axe-core nos testes do Playwright (acessibilidade)
+- [ ] Verificador de links quebrados no CI
+- [ ] Lighthouse CI com metas: Performance ≥ 95, Acessibilidade = 100, SEO = 100
+- [ ] Teste que garante que nenhum post com `draft: true` vai para o build de produção
+
+**Pronto quando:** todos os checks rodam no CI e bloqueiam o merge quando falham.
+
+## Etapa 8: lançamento
+
+**Objetivo:** site no ar no domínio definitivo.
+
+- [ ] Domínio apontado para a Cloudflare, HTTPS ativo
+- [ ] Cloudflare Web Analytics (sem cookies, sem banner de consentimento)
+- [ ] Comentários com Giscus (opcional)
+- [ ] Primeiro post publicado
+- [ ] Link do site no LinkedIn, no GitHub e na assinatura de e-mail
+- [ ] Post de lançamento no LinkedIn com link para o site
+
+**Pronto quando:** o site está no domínio final e o primeiro post foi divulgado.
+
+## Etapa 9 (futuro): chat RAG sobre o currículo
+
+**Objetivo:** um painel "Ask about Sidon" no lado direito, como o painel de chat do VS Code, que responde perguntas sobre a carreira e os posts.
+
+- Ingestão do currículo e dos posts em um índice vetorial (Cloudflare Vectorize)
+- Worker em arquitetura hexagonal: portas `VectorStore`, `Embeddings` e `LlmClient`; adaptadores para Vectorize, Workers AI ou API externa; trocar de provedor de LLM não mexe no core
+- Respostas com citação da página de origem
+- Limite de uso por IP e de custo mensal
+- Avaliar antes de começar: custo, moderação e privacidade
+
+Esta etapa só começa depois do lançamento e é tratada em um plano próprio.
+
+---
+
+## Riscos e cuidados
+
+- **Excesso de "IDE":** a metáfora não pode atrapalhar quem só quer ler o currículo. Toda página precisa funcionar como página normal.
+- **Mobile:** recrutadores abrem muito pelo celular. O layout de 3 colunas não pode ser imposto em telas pequenas.
+- **Constância do blog:** o fluxo de publicação precisa ser simples (template + push) para não virar barreira.
+- **Marca:** inspiração visual, sem copiar logo ou identidade da Microsoft.
