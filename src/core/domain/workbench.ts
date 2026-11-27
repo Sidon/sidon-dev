@@ -42,8 +42,19 @@ export function fileKind(name: string): FileKind {
   return 'other';
 }
 
-/** Compara caminhos ignorando a barra final (`/blog` e `/blog/` são a mesma página). */
+/**
+ * Normaliza um caminho de página: tira a barra final, `.html` e `index`.
+ * No build, `/blog/post` é gerado como `/blog/post.html`, e a raiz como `/index.html`.
+ */
+export function normalizePath(path: string): string {
+  const p = path
+    .replace(/\.html$/, '')
+    .replace(/(^|\/)index$/, '$1')
+    .replace(/\/+$/, '');
+  return p === '' ? '/' : p;
+}
+
+/** Diz se dois caminhos apontam para a mesma página. */
 export function samePath(a: string, b: string): boolean {
-  const norm = (p: string) => (p.length > 1 ? p.replace(/\/+$/, '') : p);
-  return norm(a) === norm(b);
+  return normalizePath(a) === normalizePath(b);
 }

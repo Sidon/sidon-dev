@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { fileKind, samePath } from '../../../src/core/domain/workbench';
+import { fileKind, normalizePath, samePath } from '../../../src/core/domain/workbench';
 
 describe('fileKind', () => {
   it.each([
@@ -26,5 +26,22 @@ describe('samePath', () => {
 
   it('diferencia caminhos distintos', () => {
     expect(samePath('/blog/a', '/blog/b')).toBe(false);
+  });
+});
+
+describe('normalizePath', () => {
+  it.each([
+    ['/', '/'],
+    ['/index.html', '/'],
+    ['/styleguide.html', '/styleguide'],
+    ['/styleguide/', '/styleguide'],
+    ['/blog/index.html', '/blog'],
+    ['/blog/post', '/blog/post'],
+  ])('%s → %s', (input, expected) => {
+    expect(normalizePath(input)).toBe(expected);
+  });
+
+  it('não confunde arquivos que só terminam em "index"', () => {
+    expect(normalizePath('/reindex')).toBe('/reindex');
   });
 });
