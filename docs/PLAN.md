@@ -107,7 +107,7 @@ O `sidon.dev` hoje usa os nameservers da Netlify (NS1). O site novo fica na URL 
 - [x] Criar a zona `sidon.dev` na Cloudflare (plano Free), com os registros recomendados pela Netlify para DNS externo e sem proxy: `sidon.dev` A `75.2.60.5` e `www` CNAME `sidondev.netlify.app`. Nameservers atribuídos: `hunts.ns.cloudflare.com` e `millie.ns.cloudflare.com`
 - [x] Na Squarespace, trocar os nameservers para os da Cloudflare (2026-11-27)
 - [x] Confirmar a propagação (`dig NS sidon.dev`) e que o site antigo continua respondendo com HTTPS
-- [ ] Remover a zona DNS do `sidon.dev` na Netlify (o site antigo continua lá até a etapa 8)
+- [x] Remover a zona DNS do `sidon.dev` na Netlify (o site antigo continua lá até a etapa 8)
 - [ ] Transferir o registro do domínio da Squarespace para o Cloudflare Registrar (cerca de US$ 12,20/ano contra cerca de US$ 30; o ano pago soma à expiração atual). Na Squarespace: destravar o domínio e pegar o código de autorização
 
 **Pronto quando:** um push na `main` publica o site automaticamente na URL `*.workers.dev`, o CI está verde e o DNS do `sidon.dev` já é servido pela Cloudflare.
