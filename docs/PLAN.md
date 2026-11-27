@@ -108,7 +108,7 @@ O `sidon.dev` hoje usa os nameservers da Netlify (NS1). O site novo fica na URL 
 - [x] Na Squarespace, trocar os nameservers para os da Cloudflare (2026-11-27)
 - [x] Confirmar a propagação (`dig NS sidon.dev`) e que o site antigo continua respondendo com HTTPS
 - [x] Remover a zona DNS do `sidon.dev` na Netlify (o site antigo continua lá até a etapa 8)
-- [ ] Transferir o registro do domínio da Squarespace para o Cloudflare Registrar (cerca de US$ 12,20/ano contra cerca de US$ 30; o ano pago soma à expiração atual). Na Squarespace: destravar o domínio e pegar o código de autorização
+- [x] ~~Transferir o registro para o Cloudflare Registrar~~: descartado. A renovação na Squarespace sai por R$ 50/ano (próxima em 25/06/2027), mais barata que os cerca de US$ 12,20 da Cloudflare cobrados em dólar, com IOF. Rever se o preço da Squarespace subir
 
 **Pronto quando:** um push na `main` publica o site automaticamente na URL `*.workers.dev`, o CI está verde e o DNS do `sidon.dev` já é servido pela Cloudflare.
 
