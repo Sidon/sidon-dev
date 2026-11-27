@@ -1,0 +1,51 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  /** Segmentos do caminho, do mais externo ao arquivo atual. */
+  segments: string[];
+}
+
+const { segments } = Astro.props;
+---
+
+<nav class="breadcrumb" aria-label="Caminho do arquivo">
+  <ol role="list">
+    {segments.map((s, i) => (
+      <li aria-current={i === segments.length - 1 ? 'location' : undefined}>
+        {i > 0 && <Icon name="chevron-right" size={14} />}
+        {s}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .breadcrumb {
+    padding: 0 var(--space-4);
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  ol {
+    display: flex;
+    align-items: center;
+    height: var(--h-breadcrumb);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: var(--fs-ui);
+    color: var(--color-fg-muted);
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding-right: var(--space-1);
+  }
+
+  li[aria-current] {
+    color: var(--color-fg);
+  }
+</style>

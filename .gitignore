@@ -17,3 +17,7 @@ dist/
 
 # arquivos locais não versionados (ltd_ = Local Tests Developer)
 ltd_/
+
+# Playwright
+test-results/
+playwright-report/

@@ -1,0 +1,82 @@
+---
+import type { StatusItem } from '../../core/domain/workbench';
+import Icon from './Icon.astro';
+
+interface Props {
+  left: StatusItem[];
+  right: StatusItem[];
+}
+
+const { left, right } = Astro.props;
+---
+
+<footer class="statusbar">
+  {[left, right].map((items, side) => (
+    <ul role="list" class:list={[side === 1 && 'right']}>
+      {items.map((item) => {
+        const content = (
+          <>
+            {item.icon && <Icon name={item.icon} size={14} />}
+            {item.label}
+          </>
+        );
+        return (
+          <li>
+            {item.href ? (
+              <a class="item" href={item.href} title={item.title}>
+                {content}
+              </a>
+            ) : (
+              <span class="item" title={item.title}>
+                {content}
+              </span>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  ))}
+</footer>
+
+<style>
+  .statusbar {
+    grid-area: status;
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-width: 0;
+    border-top: 1px solid var(--color-border);
+    font-size: var(--fs-small);
+  }
+
+  ul {
+    display: flex;
+    min-width: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    height: calc(var(--h-statusbar) - 1px);
+    padding: 0 var(--space-2);
+    color: var(--color-fg);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  a.item:hover {
+    outline: 1px dashed var(--color-active);
+    outline-offset: -1px;
+  }
+
+  @media (max-width: 47.99rem) {
+    .right li:not(:last-child) {
+      display: none;
+    }
+  }
+</style>

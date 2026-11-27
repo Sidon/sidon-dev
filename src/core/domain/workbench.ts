@@ -1,0 +1,49 @@
+/**
+ * Modelo do "workbench": a metáfora de IDE usada para navegar pelo site.
+ * Tipos puros, sem dependência de UI ou do Astro.
+ */
+
+export interface ExplorerFolder {
+  kind: 'folder';
+  name: string;
+  children: ExplorerNode[];
+  open?: boolean;
+}
+
+export interface ExplorerFile {
+  kind: 'file';
+  name: string;
+  href: string;
+}
+
+export type ExplorerNode = ExplorerFolder | ExplorerFile;
+
+/** Uma aba aberta no editor. */
+export interface EditorTab {
+  name: string;
+  href: string;
+}
+
+/** Item da status bar; com `href` vira link. */
+export interface StatusItem {
+  label: string;
+  icon?: string;
+  href?: string;
+  title?: string;
+}
+
+export type FileKind = 'markdown' | 'json' | 'other';
+
+/** Tipo do arquivo pela extensão, usado para escolher o ícone. */
+export function fileKind(name: string): FileKind {
+  const ext = name.toLowerCase().split('.').pop();
+  if (ext === 'md' || ext === 'mdx') return 'markdown';
+  if (ext === 'json') return 'json';
+  return 'other';
+}
+
+/** Compara caminhos ignorando a barra final (`/blog` e `/blog/` são a mesma página). */
+export function samePath(a: string, b: string): boolean {
+  const norm = (p: string) => (p.length > 1 ? p.replace(/\/+$/, '') : p);
+  return norm(a) === norm(b);
+}

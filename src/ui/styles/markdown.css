@@ -1,0 +1,107 @@
+/* Conteúdo renderizado no editor, no estilo do "Markdown Preview" do VS Code. */
+.markdown-body {
+  max-width: 50rem;
+  font-size: var(--fs-content);
+  line-height: var(--lh-content);
+  overflow-wrap: break-word;
+}
+
+.markdown-body > :first-child {
+  margin-top: 0;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4 {
+  color: var(--color-heading);
+  line-height: 1.25;
+  margin: var(--space-8) 0 var(--space-4);
+}
+
+.markdown-body h1 {
+  font-size: 2rem;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.markdown-body h2 {
+  font-size: 1.5rem;
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.markdown-body h3 {
+  font-size: 1.25rem;
+}
+
+.markdown-body p,
+.markdown-body ul,
+.markdown-body ol,
+.markdown-body table,
+.markdown-body pre,
+.markdown-body blockquote {
+  margin: 0 0 var(--space-4);
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  padding-left: var(--space-6);
+}
+
+.markdown-body li + li {
+  margin-top: var(--space-1);
+}
+
+.markdown-body code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  color: var(--color-code);
+}
+
+.markdown-body pre {
+  padding: var(--space-4);
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  line-height: 1.45;
+}
+
+.markdown-body pre code {
+  color: var(--color-fg);
+}
+
+.markdown-body blockquote {
+  padding: 0 var(--space-4);
+  border-left: 4px solid var(--color-border);
+  color: var(--color-fg-muted);
+}
+
+.markdown-body table {
+  border-collapse: collapse;
+}
+
+/*
+ * Tabelas largas rolam dentro de uma região focável, para quem usa teclado.
+ * Na etapa 3, um plugin do Markdown passa a envolver as tabelas automaticamente.
+ */
+.markdown-body .table-scroll {
+  overflow-x: auto;
+  margin: 0 0 var(--space-4);
+}
+
+.markdown-body .table-scroll > table {
+  margin: 0;
+}
+
+.markdown-body th,
+.markdown-body td {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.markdown-body hr {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  margin: var(--space-8) 0;
+}

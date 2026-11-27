@@ -1,16 +1,29 @@
 ---
+import {
+  demoExplorer,
+  demoStatus,
+  GITHUB_URL,
+  SITE_NAME,
+} from '../adapters/fixtures/demo-workbench';
+import IdeShell from '../ui/layouts/IdeShell.astro';
 ---
 
-<html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>404 · sidon.dev</title>
-  </head>
-  <body>
+<IdeShell
+  title="404"
+  description="Página não encontrada."
+  noindex
+  siteName={SITE_NAME}
+  explorer={demoExplorer}
+  tabs={[]}
+  breadcrumb={[SITE_NAME, '404']}
+  status={demoStatus}
+  githubUrl={GITHUB_URL}
+>
+  <article class="markdown-body">
     <h1>404: arquivo não encontrado</h1>
+    <p>O arquivo que você procura não existe ou mudou de lugar.</p>
     <p>
-      <a href="/">Voltar ao início</a>
+      <a href="/">Voltar para sobre.md</a>
     </p>
-  </body>
-</html>
+  </article>
+</IdeShell>

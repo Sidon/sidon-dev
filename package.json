@@ -17,14 +17,18 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "deploy": "astro build && wrangler deploy"
+    "deploy": "astro build && wrangler deploy",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "astro": "^7.4.13"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "@vscode/codicons": "0.0.46-24",
     "eslint": "^10.15.0",
     "eslint-plugin-astro": "^3.2.2",
     "globals": "^17.14.0",

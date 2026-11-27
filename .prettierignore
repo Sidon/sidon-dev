@@ -4,3 +4,5 @@ dist/
 node_modules/
 ltd_/
 pnpm-lock.yaml
+test-results/
+playwright-report/

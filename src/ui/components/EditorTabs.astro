@@ -1,0 +1,70 @@
+---
+import { samePath, type EditorTab } from '../../core/domain/workbench';
+import FileIcon from './FileIcon.astro';
+
+interface Props {
+  tabs: EditorTab[];
+  currentPath: string;
+}
+
+const { tabs, currentPath } = Astro.props;
+---
+
+<nav class="tabs" aria-label="Arquivos abertos">
+  <ul role="list">
+    {tabs.map((tab) => (
+      <li>
+        <a
+          class="tab"
+          href={tab.href}
+          aria-current={samePath(tab.href, currentPath) ? 'page' : undefined}
+        >
+          <FileIcon name={tab.name} />
+          {tab.name}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .tabs {
+    overflow-x: auto;
+    border-bottom: 1px solid var(--color-border);
+    scrollbar-width: thin;
+  }
+
+  ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .tab {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    height: var(--h-tabs);
+    padding: 0 var(--space-4);
+    color: var(--color-fg);
+    font-size: var(--fs-ui);
+    text-decoration: none;
+    white-space: nowrap;
+    border-right: 1px solid var(--color-border);
+    outline-offset: -2px;
+  }
+
+  .tab:hover {
+    outline: 1px dashed var(--color-active);
+  }
+
+  .tab[aria-current='page'] {
+    outline: 1px solid var(--color-active);
+    font-style: normal;
+  }
+
+  .tab:focus-visible {
+    outline: var(--focus-ring);
+  }
+</style>

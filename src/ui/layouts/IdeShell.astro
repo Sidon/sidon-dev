@@ -1,0 +1,245 @@
+---
+import '../styles/base.css';
+import '../styles/markdown.css';
+
+import type { EditorTab, ExplorerNode, StatusItem } from '../../core/domain/workbench';
+import ActivityBar from '../components/ActivityBar.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import EditorTabs from '../components/EditorTabs.astro';
+import Sidebar, { type OutlineItem, type TimelineItem } from '../components/Sidebar.astro';
+import StatusBar from '../components/StatusBar.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  lang?: string;
+  noindex?: boolean;
+  siteName: string;
+  explorer: ExplorerNode[];
+  tabs: EditorTab[];
+  breadcrumb: string[];
+  outline?: OutlineItem[];
+  timeline?: TimelineItem[];
+  status: { left: StatusItem[]; right: StatusItem[] };
+  githubUrl?: string;
+}
+
+const {
+  title,
+  description,
+  lang = 'pt-BR',
+  noindex = false,
+  siteName,
+  explorer,
+  tabs,
+  breadcrumb,
+  outline,
+  timeline,
+  status,
+  githubUrl,
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+const pageTitle = `${title} · ${siteName}`;
+---
+
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">
+      Pular para o conteúdo
+    </a>
+
+    <div class="shell" data-shell>
+      <header class="titlebar">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="" width="20" height="20" />
+          <span>{siteName}</span>
+        </a>
+        <p class="command-center">{pageTitle}</p>
+      </header>
+
+      <ActivityBar githubUrl={githubUrl} />
+
+      <Sidebar
+        rootName={siteName}
+        explorer={explorer}
+        currentPath={currentPath}
+        outline={outline}
+        timeline={timeline}
+      />
+
+      <div class="editor">
+        <EditorTabs tabs={tabs} currentPath={currentPath} />
+        <Breadcrumb segments={breadcrumb} />
+        <main id="conteudo" class="content" tabindex="-1">
+          <slot />
+        </main>
+      </div>
+
+      <StatusBar left={status.left} right={status.right} />
+    </div>
+
+    <script>
+      // Liga e desliga a sidebar. Sem JS, o padrão do CSS vale:
+      // visível no desktop, escondida no celular.
+      const shell = document.querySelector<HTMLElement>('[data-shell]');
+      const sidebar = document.getElementById('sidebar');
+      const toggles = document.querySelectorAll<HTMLButtonElement>('[data-toggle-sidebar]');
+      const mobile = window.matchMedia('(max-width: 47.99rem)');
+
+      function isOpen() {
+        return !!sidebar && getComputedStyle(sidebar).display !== 'none';
+      }
+
+      function sync() {
+        const open = String(isOpen());
+        toggles.forEach((b) => b.setAttribute('aria-expanded', open));
+      }
+
+      function setOpen(open: boolean) {
+        if (!shell) return;
+        shell.dataset.sidebar = open ? 'open' : 'closed';
+        sync();
+      }
+
+      toggles.forEach((b) => b.addEventListener('click', () => setOpen(!isOpen())));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobile.matches && isOpen()) {
+          setOpen(false);
+          toggles[0]?.focus();
+        }
+      });
+
+      // Ao cruzar o breakpoint, volta ao padrão daquele tamanho de tela.
+      mobile.addEventListener('change', () => {
+        delete shell?.dataset.sidebar;
+        sync();
+      });
+
+      // No celular, escolher um arquivo fecha o drawer.
+      sidebar?.addEventListener('click', (e) => {
+        if (mobile.matches && (e.target as Element).closest('a')) setOpen(false);
+      });
+
+      sync();
+    </script>
+  </body>
+</html>
+
+<style>
+  .shell {
+    display: grid;
+    height: 100dvh;
+    grid-template-rows: var(--h-titlebar) minmax(0, 1fr) var(--h-statusbar);
+    grid-template-columns: var(--w-activitybar) var(--w-sidebar) minmax(0, 1fr);
+    grid-template-areas:
+      'title title title'
+      'activity sidebar editor'
+      'status status status';
+  }
+
+  .shell[data-sidebar='closed'] {
+    grid-template-columns: var(--w-activitybar) 0 minmax(0, 1fr);
+  }
+  .shell[data-sidebar='closed'] :global(.sidebar) {
+    display: none;
+  }
+
+  .titlebar {
+    grid-area: title;
+    display: grid;
+    grid-template-columns: 1fr minmax(0, auto) 1fr;
+    align-items: center;
+    gap: var(--space-4);
+    padding: 0 var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    font-size: var(--fs-ui);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-fg);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    justify-self: start;
+  }
+
+  .command-center {
+    margin: 0;
+    padding: var(--space-1) var(--space-6);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 36rem;
+  }
+
+  .editor {
+    grid-area: editor;
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    min-width: 0;
+  }
+
+  .content {
+    overflow-y: auto;
+    padding: var(--space-6) var(--space-8) var(--space-8);
+  }
+
+  .content:focus {
+    outline: none;
+  }
+
+  @media (max-width: 47.99rem) {
+    .shell {
+      grid-template-rows: var(--h-titlebar) minmax(0, 1fr) var(--h-statusbar) var(--w-activitybar);
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'title' 'editor' 'status' 'activity';
+    }
+
+    .shell[data-sidebar='closed'] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .command-center {
+      display: none;
+    }
+
+    .titlebar {
+      grid-template-columns: 1fr;
+    }
+
+    /* Drawer: por padrão escondido no celular. */
+    .shell :global(.sidebar) {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      top: var(--h-titlebar);
+      bottom: calc(var(--h-statusbar) + var(--w-activitybar));
+      left: 0;
+      width: min(85vw, 20rem);
+      --h-row: 2.5rem;
+    }
+
+    .shell[data-sidebar='open'] :global(.sidebar) {
+      display: flex;
+    }
+
+    .content {
+      padding: var(--space-4);
+    }
+  }
+</style>

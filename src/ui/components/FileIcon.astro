@@ -1,0 +1,27 @@
+---
+import { fileKind } from '../../core/domain/workbench';
+import Icon from './Icon.astro';
+
+interface Props {
+  name: string;
+}
+
+const kind = fileKind(Astro.props.name);
+const icon = { markdown: 'markdown', json: 'json', other: 'file' }[kind];
+---
+
+<span class:list={['file-icon', `file-icon--${kind}`]}>
+  <Icon name={icon} />
+</span>
+
+<style>
+  .file-icon {
+    display: inline-flex;
+  }
+  .file-icon--markdown {
+    color: var(--color-link);
+  }
+  .file-icon--json {
+    color: var(--color-code);
+  }
+</style>

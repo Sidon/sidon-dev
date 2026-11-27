@@ -1,0 +1,93 @@
+---
+import { samePath, type ExplorerNode } from '../../core/domain/workbench';
+import FileIcon from './FileIcon.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  nodes: ExplorerNode[];
+  currentPath: string;
+  depth?: number;
+}
+
+const { nodes, currentPath, depth = 0 } = Astro.props;
+const indent = `--depth: ${depth}`;
+---
+
+<ul class="tree" role="list">
+  {nodes.map((node) =>
+    node.kind === 'folder' ? (
+      <li>
+        <details open={node.open}>
+          <summary class="row" style={indent}>
+            <span class="chevron">
+              <Icon name="chevron-right" />
+            </span>
+            {node.name}
+          </summary>
+          <Astro.self nodes={node.children} currentPath={currentPath} depth={depth + 1} />
+        </details>
+      </li>
+    ) : (
+      <li>
+        <a
+          class="row"
+          style={indent}
+          href={node.href}
+          aria-current={samePath(node.href, currentPath) ? 'page' : undefined}
+        >
+          <FileIcon name={node.name} />
+          {node.name}
+        </a>
+      </li>
+    ),
+  )}
+</ul>
+
+<style>
+  .tree {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: var(--h-row);
+    padding: 0 var(--space-2) 0 calc(var(--space-2) + var(--depth) * 0.75rem);
+    color: var(--color-fg);
+    text-decoration: none;
+    font-size: var(--fs-ui);
+    white-space: nowrap;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+
+  /* Arquivos alinham com o texto das pastas, que têm chevron. */
+  a.row {
+    padding-left: calc(var(--space-2) + 1.25rem + var(--depth) * 0.75rem);
+  }
+
+  summary.row {
+    list-style: none;
+  }
+  summary.row::-webkit-details-marker {
+    display: none;
+  }
+
+  .chevron {
+    display: inline-flex;
+  }
+  details[open] > summary .chevron {
+    transform: rotate(90deg);
+  }
+
+  .row:hover {
+    border: 1px dashed var(--color-active);
+  }
+
+  .row[aria-current='page'] {
+    border: 1px solid var(--color-active);
+  }
+</style>

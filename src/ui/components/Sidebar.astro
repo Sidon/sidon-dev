@@ -1,0 +1,151 @@
+---
+import type { ExplorerNode } from '../../core/domain/workbench';
+import ExplorerTree from './ExplorerTree.astro';
+
+export interface OutlineItem {
+  text: string;
+  slug: string;
+  depth: number;
+}
+
+export interface TimelineItem {
+  title: string;
+  href: string;
+  date: string;
+}
+
+interface Props {
+  rootName: string;
+  explorer: ExplorerNode[];
+  currentPath: string;
+  outline?: OutlineItem[];
+  timeline?: TimelineItem[];
+}
+
+const { rootName, explorer, currentPath, outline = [], timeline = [] } = Astro.props;
+---
+
+<aside id="sidebar" class="sidebar" aria-label="Explorer">
+  <h2 class="title">Explorer</h2>
+
+  <details class="section section--grow" open>
+    <summary>{rootName}</summary>
+    <nav aria-label="Arquivos do site">
+      <ExplorerTree nodes={explorer} currentPath={currentPath} />
+    </nav>
+  </details>
+
+  {outline.length > 0 && (
+    <details class="section" open>
+      <summary>Outline</summary>
+      <nav aria-label="Seções desta página">
+        <ul role="list">
+          {outline.map((h) => (
+            <li>
+              <a href={`#${h.slug}`} style={`--depth: ${h.depth - 2}`}>
+                {h.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </details>
+  )}
+
+  {timeline.length > 0 && (
+    <details class="section" open>
+      <summary>Timeline</summary>
+      <ul role="list">
+        {timeline.map((t) => (
+          <li>
+            <a href={t.href}>
+              <span>{t.title}</span>
+              <time datetime={t.date}>{t.date}</time>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )}
+</aside>
+
+<style>
+  .sidebar {
+    grid-area: sidebar;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow-y: auto;
+    border-right: 1px solid var(--color-border);
+    background: var(--color-bg);
+  }
+
+  .title {
+    margin: 0;
+    padding: 0 var(--space-4);
+    line-height: var(--h-tabs);
+    font-size: var(--fs-small);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .section {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .section--grow {
+    flex: 1 0 auto;
+    border-top: 0;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    min-height: var(--h-row);
+    padding: 0 var(--space-2);
+    font-size: var(--fs-small);
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  summary::before {
+    content: '›';
+    display: inline-block;
+    width: 1rem;
+    text-align: center;
+    font-size: 1rem;
+  }
+  details[open] > summary::before {
+    transform: rotate(90deg);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 var(--space-2);
+  }
+
+  li a {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-4) var(--space-1)
+      calc(var(--space-6) + var(--depth, 0) * 0.75rem);
+    color: var(--color-fg);
+    font-size: var(--fs-ui);
+    text-decoration: none;
+    border: 1px solid transparent;
+  }
+
+  li a:hover {
+    border: 1px dashed var(--color-active);
+  }
+
+  time {
+    flex: none;
+    color: var(--color-fg-muted);
+    font-size: var(--fs-small);
+  }
+</style>

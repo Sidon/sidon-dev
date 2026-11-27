@@ -1,0 +1,47 @@
+/*
+ * Design tokens do tema High Contrast Dark.
+ * Cores inspiradas no tema "Dark High Contrast" do VS Code.
+ * Todas as combinações de texto sobre --color-bg passam de 7:1 (WCAG AAA).
+ */
+:root {
+  color-scheme: dark;
+
+  /* Cores */
+  --color-bg: #000;
+  --color-fg: #fff;
+  --color-fg-muted: #d6d6d6;
+  --color-border: #6fc3df; /* contrastBorder */
+  --color-active: #f38518; /* contrastActiveBorder / focusBorder */
+  --color-link: #21a6ff; /* textLink */
+  --color-code: #d7ba7d;
+  --color-heading: #fff;
+
+  /* Tipografia */
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Ubuntu, 'Noto Sans', sans-serif;
+  --font-mono:
+    'Cascadia Code', 'JetBrains Mono', ui-monospace, Consolas, 'DejaVu Sans Mono', monospace;
+  --fs-ui: 0.8125rem; /* 13px: barras e listas, como no VS Code */
+  --fs-small: 0.75rem;
+  --fs-content: 1rem;
+  --lh-content: 1.6;
+
+  /* Espaçamento */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Dimensões do workbench */
+  --h-titlebar: 2.25rem;
+  --h-tabs: 2.25rem;
+  --h-breadcrumb: 1.5rem;
+  --h-statusbar: 1.5rem; /* 24px: alvo mínimo do WCAG 2.2 */
+  --w-activitybar: 3rem;
+  --w-sidebar: 16.5rem;
+  --h-row: 1.625rem;
+
+  /* Foco */
+  --focus-ring: 2px solid var(--color-active);
+}

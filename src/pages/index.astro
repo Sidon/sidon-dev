@@ -1,40 +1,56 @@
 ---
-const title = 'sidon.dev';
+import {
+  demoExplorer,
+  demoStatus,
+  demoTabs,
+  demoTimeline,
+  GITHUB_URL,
+  SITE_NAME,
+} from '../adapters/fixtures/demo-workbench';
+import IdeShell from '../ui/layouts/IdeShell.astro';
+
+const outline = [
+  { text: 'O que vem por aí', slug: 'o-que-vem-por-ai', depth: 2 },
+  { text: 'Enquanto isso', slug: 'enquanto-isso', depth: 2 },
+];
 ---
 
-<html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Site pessoal e blog de Sidon Duarte. Em construção." />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title}</title>
-  </head>
-  <body>
-    <main>
-      <h1>{title}</h1>
-      <p>Em construção.</p>
-    </main>
-  </body>
-</html>
+<IdeShell
+  title="sobre.md"
+  description="Site pessoal e blog de Sidon Duarte, engenheiro de software. Em construção."
+  siteName={SITE_NAME}
+  explorer={demoExplorer}
+  tabs={demoTabs}
+  breadcrumb={[SITE_NAME, 'sobre.md']}
+  outline={outline}
+  timeline={demoTimeline}
+  status={demoStatus}
+  githubUrl={GITHUB_URL}
+>
+  <article class="markdown-body">
+    <h1>sidon.dev</h1>
+    <p>
+      Site pessoal e blog de <strong>Sidon Duarte</strong>, engenheiro de software com foco em
+      backend Python e aplicações de IA generativa.
+    </p>
+    <p>
+      O site está em construção. O conteúdo desta página é provisório e serve para validar o visual
+      inspirado no VS Code com o tema High Contrast.
+    </p>
 
-<style>
-  :global(body) {
-    margin: 0;
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    background: #000;
-    color: #fff;
-    font-family: system-ui, sans-serif;
-  }
-  main {
-    border: 1px solid #6fc3df;
-    padding: 2rem 3rem;
-  }
-  h1 {
-    margin: 0 0 0.5rem;
-    font-family: ui-monospace, 'Cascadia Code', monospace;
-    color: #f38518;
-  }
-</style>
+    <h2 id="o-que-vem-por-ai">O que vem por aí</h2>
+    <ul>
+      <li>Currículo navegável, em português e inglês</li>
+      <li>Blog com artigos sobre backend, arquitetura e IA aplicada</li>
+      <li>
+        Busca e Command Palette (<code>Ctrl+P</code>)
+      </li>
+    </ul>
+
+    <h2 id="enquanto-isso">Enquanto isso</h2>
+    <p>
+      O código-fonte e o plano de execução estão no{' '}
+      <a href="https://github.com/Sidon/sidon-dev">repositório no GitHub</a>.
+    </p>
+  </article>
+</IdeShell>

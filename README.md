@@ -13,12 +13,17 @@ Requer Node 24 (veja `.nvmrc`) e pnpm.
 ```sh
 pnpm install
 pnpm dev          # servidor de desenvolvimento
-pnpm test         # testes (Vitest)
+pnpm test         # testes unitários (Vitest)
+pnpm test:e2e     # testes de navegador e acessibilidade (Playwright + axe)
 pnpm build        # gera o site em dist/
 ```
 
 Antes de cada commit, o gate precisa estar verde:
 
 ```sh
-pnpm check && pnpm lint && pnpm format:check && pnpm test && pnpm build
+pnpm check && pnpm lint && pnpm format:check && pnpm test && pnpm build && pnpm test:e2e
 ```
+
+## Créditos
+
+Ícones: [Codicons](https://github.com/microsoft/vscode-codicons), © Microsoft, licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

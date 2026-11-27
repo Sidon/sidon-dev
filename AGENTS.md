@@ -5,10 +5,13 @@ Site pessoal e blog (Astro + TypeScript, hospedado na Cloudflare). O plano por e
 ## Regras do projeto
 
 - **Arquitetura hexagonal leve.** `src/core/` é TypeScript puro (domain, ports, services) e não importa `astro:*`, `@astrojs/*`, `adapters/` nem `ui/`. `src/ui/` não importa `adapters/` nem `pages/`. As rotas em `src/pages/` ligam os adaptadores ao core. A regra é imposta pelo `eslint.config.js` e verificada por `tests/architecture/boundaries.test.ts`.
-- **Testes** ficam em `tests/`, espelhando `src/`. O core é testado com Vitest, sem subir o Astro.
-- **Gate de cada etapa**, tudo verde: `pnpm check` · `pnpm lint` · `pnpm format:check` · `pnpm test` · `pnpm build`.
+- **Testes** unitários ficam em `tests/`, espelhando `src/`; o core é testado com Vitest, sem subir o Astro. Testes de navegador (acessibilidade e comportamento do shell) ficam em `e2e/`.
+- **UI:** componentes em `src/ui/components`, layout do workbench em `src/ui/layouts/IdeShell.astro`, tokens em `src/ui/styles/tokens.css`. Revisão visual em `/styleguide` (noindex).
+- **Ícones:** Codicons (© Microsoft, CC BY 4.0), via `src/ui/components/Icon.astro`. A atribuição aparece na status bar e no README.
+- **Gate de cada etapa**, tudo verde: `pnpm check` · `pnpm lint` · `pnpm format:check` · `pnpm test` · `pnpm build` · `pnpm test:e2e` (Playwright + axe, desktop e celular).
 - **`ltd_/`** guarda arquivos locais que não são versionados (rascunhos, notas, capturas). Nunca commitar.
 - **Sem nomes internos** de projetos, sistemas ou ferramentas de clientes no conteúdo do site.
+- **Espaço antes de elemento em nova linha:** o compilador do Astro 7 remove o espaço entre um texto e um elemento inline que começa na linha seguinte (`no\n<a>` vira `no<a>`). Termine a linha com `{' '}`.
 - **Compilador do Astro em WebAssembly:** o binário nativo exige AVX2 e trava na máquina de desenvolvimento. Ver `pnpm-workspace.yaml`; não remover essa configuração.
 
 ## Desenvolvimento

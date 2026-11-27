@@ -57,18 +57,18 @@ Regras:
 
 ## Onde estamos
 
-| Etapa                                 | Estado   |
-| ------------------------------------- | -------- |
-| 0. Decisões e preparação              | Pendente |
-| 1. Fundação e deploy                  | Pendente |
-| 2. Design system e shell da IDE       | Pendente |
-| 3. Conteúdo do currículo              | Pendente |
-| 4. Blog                               | Pendente |
-| 5. Interatividade de IDE              | Pendente |
-| 6. SEO e compartilhamento             | Pendente |
-| 7. Qualidade e testes                 | Pendente |
-| 8. Lançamento                         | Pendente |
-| 9. Fase 2: chat RAG sobre o currículo | Futuro   |
+| Etapa                                 | Estado                                                                                          |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| 0. Decisões e preparação              | Em andamento: faltam idioma das URLs, foto e links, ideias de posts e divergências do currículo |
+| 1. Fundação e deploy                  | Concluída                                                                                       |
+| 2. Design system e shell da IDE       | Concluída                                                                                       |
+| 3. Conteúdo do currículo              | Pendente                                                                                        |
+| 4. Blog                               | Pendente                                                                                        |
+| 5. Interatividade de IDE              | Pendente                                                                                        |
+| 6. SEO e compartilhamento             | Pendente                                                                                        |
+| 7. Qualidade e testes                 | Pendente                                                                                        |
+| 8. Lançamento                         | Pendente                                                                                        |
+| 9. Fase 2: chat RAG sobre o currículo | Futuro                                                                                          |
 
 ---
 
@@ -116,20 +116,22 @@ O `sidon.dev` hoje usa os nameservers da Netlify (NS1). O site novo fica na URL 
 
 **Objetivo:** o "esqueleto" visual do VS Code HC, ainda com conteúdo fictício.
 
-- [ ] Tokens em CSS: cores HC (fundo `#000`, borda `#6FC3DF`, ativo/foco `#F38518`, link `#21A6FF`, texto `#FFF`), tipografia, espaçamentos
-- [ ] Fontes: monoespaçada (Cascadia Code ou JetBrains Mono) e sans-serif do sistema
-- [ ] Layout base com as regiões:
+- [x] Tokens em CSS: cores HC (fundo `#000`, borda `#6FC3DF`, ativo/foco `#F38518`, link `#21A6FF`, texto `#FFF`), tipografia, espaçamentos
+- [x] Fontes: pilhas do sistema (Cascadia Code / JetBrains Mono quando instaladas, senão a monoespaçada do sistema; sans-serif do sistema). Sem download de fontes por enquanto
+- [x] Layout base com as regiões:
   - Barra de título (nome do site, busca)
   - Activity bar (Explorer, Busca, Blog, Contato)
   - Sidebar (Explorer + painéis "Outline" e "Timeline")
   - Barra de abas + breadcrumb
   - Área do editor
   - Status bar
-- [ ] Responsivo: em telas pequenas, activity bar vai para baixo e sidebar vira drawer
-- [ ] Foco visível em todos os elementos interativos, link "pular para o conteúdo"
-- [ ] Página de estilo interna (`/_styleguide`, fora do sitemap) para revisar os componentes
+- [x] Responsivo: em telas pequenas, activity bar vai para baixo e sidebar vira drawer
+- [x] Foco visível em todos os elementos interativos, link "pular para o conteúdo"
+- [x] Página de estilo interna (`/styleguide`, com `noindex`) para revisar os componentes
 
 **Pronto quando:** o shell funciona em desktop e celular, navegável só por teclado, e passa no axe sem erros.
+
+Testes de navegador (Playwright + axe, WCAG 2.2 AA) já entram aqui, em `e2e/`, e rodam no CI.
 
 ## Etapa 3: conteúdo do currículo
 
