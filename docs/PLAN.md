@@ -6,18 +6,18 @@ Site pessoal com currículo e blog, com visual inspirado no VS Code (tema High C
 
 ## Decisões já tomadas
 
-| Tema | Decisão | Motivo |
-|---|---|---|
-| Framework | Astro (saída estática), TypeScript strict | Conteúdo em Markdown, zero JS por padrão, Content Collections tipadas |
-| Interatividade | Ilhas pequenas (JS puro ou Preact) só onde precisa | Abas, Explorer, Command Palette, busca |
-| Estilo | CSS puro com variáveis (design tokens) | O tema HC cabe em poucos tokens; controle total de bordas e foco |
-| Ícones | `@vscode/codicons` (MIT) | Mesmo vocabulário visual do VS Code |
-| Código | Shiki (nativo do Astro) | Realce de sintaxe no build |
-| Busca | Pagefind | Estática, roda no navegador, sem custo |
-| Hospedagem | Cloudflare (Workers com static assets) | Banda ilimitada no plano gratuito, uso comercial permitido, domínio a preço de custo, base para o chat RAG da fase 2 |
-| Publicação de posts | Arquivo `.md` no repositório + `git push` | Sem banco de dados e sem CMS; escrever no próprio VS Code |
-| Idiomas | PT e EN | Currículo já existe nas duas línguas; tradução de posts é opcional |
-| Arquitetura | Hexagonal leve (ver seção abaixo) | Regras de conteúdo testáveis sem o Astro; base pronta para o backend da fase 2 |
+| Tema                | Decisão                                            | Motivo                                                                                                               |
+| ------------------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Framework           | Astro (saída estática), TypeScript strict          | Conteúdo em Markdown, zero JS por padrão, Content Collections tipadas                                                |
+| Interatividade      | Ilhas pequenas (JS puro ou Preact) só onde precisa | Abas, Explorer, Command Palette, busca                                                                               |
+| Estilo              | CSS puro com variáveis (design tokens)             | O tema HC cabe em poucos tokens; controle total de bordas e foco                                                     |
+| Ícones              | `@vscode/codicons` (MIT)                           | Mesmo vocabulário visual do VS Code                                                                                  |
+| Código              | Shiki (nativo do Astro)                            | Realce de sintaxe no build                                                                                           |
+| Busca               | Pagefind                                           | Estática, roda no navegador, sem custo                                                                               |
+| Hospedagem          | Cloudflare (Workers com static assets)             | Banda ilimitada no plano gratuito, uso comercial permitido, domínio a preço de custo, base para o chat RAG da fase 2 |
+| Publicação de posts | Arquivo `.md` no repositório + `git push`          | Sem banco de dados e sem CMS; escrever no próprio VS Code                                                            |
+| Idiomas             | PT e EN                                            | Currículo já existe nas duas línguas; tradução de posts é opcional                                                   |
+| Arquitetura         | Hexagonal leve (ver seção abaixo)                  | Regras de conteúdo testáveis sem o Astro; base pronta para o backend da fase 2                                       |
 
 ## Arquitetura
 
@@ -57,18 +57,18 @@ Regras:
 
 ## Onde estamos
 
-| Etapa | Estado |
-|---|---|
-| 0. Decisões e preparação | Pendente |
-| 1. Fundação e deploy | Pendente |
-| 2. Design system e shell da IDE | Pendente |
-| 3. Conteúdo do currículo | Pendente |
-| 4. Blog | Pendente |
-| 5. Interatividade de IDE | Pendente |
-| 6. SEO e compartilhamento | Pendente |
-| 7. Qualidade e testes | Pendente |
-| 8. Lançamento | Pendente |
-| 9. Fase 2: chat RAG sobre o currículo | Futuro |
+| Etapa                                 | Estado   |
+| ------------------------------------- | -------- |
+| 0. Decisões e preparação              | Pendente |
+| 1. Fundação e deploy                  | Pendente |
+| 2. Design system e shell da IDE       | Pendente |
+| 3. Conteúdo do currículo              | Pendente |
+| 4. Blog                               | Pendente |
+| 5. Interatividade de IDE              | Pendente |
+| 6. SEO e compartilhamento             | Pendente |
+| 7. Qualidade e testes                 | Pendente |
+| 8. Lançamento                         | Pendente |
+| 9. Fase 2: chat RAG sobre o currículo | Futuro   |
 
 ---
 
@@ -89,13 +89,13 @@ Regras:
 
 **Objetivo:** projeto vazio, mas publicado e com CI desde o primeiro dia.
 
-- [ ] `git init`, `.gitignore`, `README.md`
-- [ ] Projeto Astro com TypeScript strict, gerenciador `pnpm`, versão de Node fixada (`.nvmrc` / `engines`)
-- [ ] ESLint + Prettier (com plugin do Astro)
-- [ ] Estrutura de pastas da seção "Arquitetura" (`core/`, `adapters/`, `ui/`)
-- [ ] Regra de lint que impede `core/` de importar `astro:*`, `adapters/` ou `ui/`, com um teste provando que ela falha
-- [ ] Vitest configurado para o `core/` e um teste trivial
-- [ ] GitHub Actions: `astro check`, lint, testes e build em cada push e PR
+- [x] `git init`, `.gitignore`, `README.md`
+- [x] Projeto Astro com TypeScript strict, gerenciador `pnpm`, versão de Node fixada (`.nvmrc` / `engines`)
+- [x] ESLint + Prettier (com plugin do Astro)
+- [x] Estrutura de pastas da seção "Arquitetura" (`core/`, `adapters/`, `ui/`)
+- [x] Regra de lint que impede `core/` de importar `astro:*`, `adapters/` ou `ui/`, com um teste provando que ela falha
+- [x] Vitest configurado para o `core/` e um teste trivial
+- [x] GitHub Actions: `astro check`, lint, testes e build em cada push e PR
 - [ ] Deploy na Cloudflare conectado ao GitHub: produção na `main`, preview por branch/PR
 - [ ] Página "hello world" acessível na URL da Cloudflare
 
@@ -108,6 +108,7 @@ O `sidon.dev` hoje usa os nameservers da Netlify (NS1). O site novo fica na URL 
 - [ ] Na Squarespace, trocar os nameservers para os da Cloudflare
 - [ ] Confirmar a propagação (`dig NS sidon.dev`) e que o site antigo continua respondendo com HTTPS
 - [ ] Remover a zona DNS do `sidon.dev` na Netlify (o site antigo continua lá até a etapa 8)
+- [ ] Transferir o registro do domínio da Squarespace para o Cloudflare Registrar (cerca de US$ 12,20/ano contra cerca de US$ 30; o ano pago soma à expiração atual). Na Squarespace: destravar o domínio e pegar o código de autorização
 
 **Pronto quando:** um push na `main` publica o site automaticamente na URL `*.workers.dev`, o CI está verde e o DNS do `sidon.dev` já é servido pela Cloudflare.
 
@@ -206,7 +207,6 @@ O `sidon.dev` hoje usa os nameservers da Netlify (NS1). O site novo fica na URL 
 
 - [ ] Ligar `sidon.dev` ao Worker como custom domain, com redirecionamento 301 de `www` para o domínio raiz, HTTPS ativo
 - [ ] Apagar o site antigo na Netlify depois de confirmar que o novo está no ar
-- [ ] (Opcional) Transferir o registro do domínio da Squarespace para o Cloudflare Registrar (preço de custo; exige DNS já na Cloudflare)
 - [ ] (Opcional) Cloudflare Email Routing para um endereço público de contato `@sidon.dev` redirecionado ao seu e-mail
 - [ ] Cloudflare Web Analytics (sem cookies, sem banner de consentimento)
 - [ ] Comentários com Giscus (opcional)

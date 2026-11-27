@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sidon-dev",
+  "compatibility_date": "2026-11-27",
+  // Site estático: o Worker só serve os arquivos gerados pelo `astro build`.
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+  },
+}

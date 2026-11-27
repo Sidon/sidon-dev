@@ -1,0 +1,12 @@
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true
+
+# O binário nativo do compilador do Astro exige AVX2 e trava (SIGILL) em CPUs mais antigas,
+# como a da máquina de desenvolvimento. Usamos a versão WebAssembly, que roda em qualquer CPU.
+supportedArchitectures:
+  os: [current]
+  cpu: [current, wasm32]
+ignoredOptionalDependencies:
+  - '@astrojs/compiler-binding-linux-x64-gnu'
