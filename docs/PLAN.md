@@ -77,9 +77,9 @@ Regras:
 **Objetivo:** fechar o que bloqueia as próximas etapas.
 
 - [ ] Escolher o domínio (ex.: `sidon.dev`) e registrar no Cloudflare Registrar
-- [ ] Nome e visibilidade do repositório no GitHub
+- [x] Repositório no GitHub: [Sidon/sidon-dev](https://github.com/Sidon/sidon-dev), público
 - [ ] Idioma padrão do site (PT ou EN) e estratégia de URL (`/` + `/en`, ou `/pt` + `/en`)
-- [ ] Resolver pendências do currículo: data de início na Petrobras, datas da Desktop Telecom, data de fim na Rause
+- [ ] Revisar o conteúdo do currículo (pendências anotadas em `ltd_/notas.md`)
 - [ ] Foto de perfil e links públicos (LinkedIn, GitHub, e-mail de contato público)
 - [ ] Definir 2 ou 3 ideias de primeiros posts
 
@@ -127,7 +127,7 @@ Regras:
 - [ ] Tipos de domínio em `core/domain` e a porta `ContentRepository` em `core/ports`
 - [ ] Content Collections com schema Zod: `experience`, `projects`, `education`, `certifications`, `publications`
 - [ ] `AstroContentRepository` (mapeia as coleções para os tipos de domínio) e `InMemoryContentRepository` (testes)
-- [ ] Migrar o conteúdo de `curriculo_linkedin_sidon_duarte_en.md` (e da versão PT) para arquivos separados
+- [ ] Migrar o conteúdo de `ltd_/curriculo_linkedin_sidon_duarte_en.md` (e da versão PT) para arquivos separados
 - [ ] Páginas: `sobre.md` (home), `experiencia/<empresa>`, `projetos/<projeto>`, `formacao`, `skills` (renderizado como `skills.json`)
 - [ ] Explorer gerado por um serviço do `core` a partir do repositório (não escrito à mão), com testes
 - [ ] Troca de idioma na status bar, mantendo a página equivalente

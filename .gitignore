@@ -15,7 +15,5 @@ dist/
 .vscode/*
 !.vscode/extensions.json
 
-# arquivos de trabalho locais (não vão para o repositório público)
-curriculo_*.md
-screen-*.png
-prompt*.md
+# arquivos locais não versionados (ltd_ = Local Tests Developer)
+ltd_/
