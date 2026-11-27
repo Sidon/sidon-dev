@@ -76,7 +76,7 @@ Regras:
 
 **Objetivo:** fechar o que bloqueia as próximas etapas.
 
-- [ ] Escolher o domínio (ex.: `sidon.dev`) e registrar no Cloudflare Registrar
+- [x] Domínio: `sidon.dev` (já existe; registro na Squarespace, DNS e site atual na Netlify). O conteúdo atual será descartado
 - [x] Repositório no GitHub: [Sidon/sidon-dev](https://github.com/Sidon/sidon-dev), público
 - [ ] Idioma padrão do site (PT ou EN) e estratégia de URL (`/` + `/en`, ou `/pt` + `/en`)
 - [ ] Revisar o conteúdo do currículo (pendências anotadas em `ltd_/notas.md`)
@@ -99,7 +99,17 @@ Regras:
 - [ ] Deploy na Cloudflare conectado ao GitHub: produção na `main`, preview por branch/PR
 - [ ] Página "hello world" acessível na URL da Cloudflare
 
-**Pronto quando:** um push na `main` publica o site automaticamente e o CI está verde.
+### Migração do DNS para a Cloudflare (sem tirar o site atual do ar)
+
+O `sidon.dev` hoje usa os nameservers da Netlify (NS1). O site novo fica na URL `*.workers.dev` durante o desenvolvimento, e o domínio só troca de site no lançamento (etapa 8).
+
+- [ ] Backup do site atual: baixar o último deploy na Netlify para `ltd_/site-antigo/`
+- [ ] Criar a zona `sidon.dev` na Cloudflare (plano Free) e conferir os registros importados; manter `sidon.dev` e `www` apontando para a Netlify por enquanto
+- [ ] Na Squarespace, trocar os nameservers para os da Cloudflare
+- [ ] Confirmar a propagação (`dig NS sidon.dev`) e que o site antigo continua respondendo com HTTPS
+- [ ] Remover a zona DNS do `sidon.dev` na Netlify (o site antigo continua lá até a etapa 8)
+
+**Pronto quando:** um push na `main` publica o site automaticamente na URL `*.workers.dev`, o CI está verde e o DNS do `sidon.dev` já é servido pela Cloudflare.
 
 ## Etapa 2: design system e shell da IDE
 
@@ -194,7 +204,10 @@ Regras:
 
 **Objetivo:** site no ar no domínio definitivo.
 
-- [ ] Domínio apontado para a Cloudflare, HTTPS ativo
+- [ ] Ligar `sidon.dev` ao Worker como custom domain, com redirecionamento 301 de `www` para o domínio raiz, HTTPS ativo
+- [ ] Apagar o site antigo na Netlify depois de confirmar que o novo está no ar
+- [ ] (Opcional) Transferir o registro do domínio da Squarespace para o Cloudflare Registrar (preço de custo; exige DNS já na Cloudflare)
+- [ ] (Opcional) Cloudflare Email Routing para um endereço público de contato `@sidon.dev` redirecionado ao seu e-mail
 - [ ] Cloudflare Web Analytics (sem cookies, sem banner de consentimento)
 - [ ] Comentários com Giscus (opcional)
 - [ ] Primeiro post publicado
