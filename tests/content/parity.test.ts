@@ -4,12 +4,13 @@
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
 import { LOCALES } from '../../src/core/domain/locale';
 
-const ROOT = join(import.meta.dirname, '../../src/content');
+const ROOT = fileURLToPath(new URL('../../src/content', import.meta.url));
 const COLLECTIONS = ['experience', 'projects', 'education', 'publications'];
 
 function slugs(collection: string, locale: string): string[] {
