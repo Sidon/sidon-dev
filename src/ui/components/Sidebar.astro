@@ -28,7 +28,7 @@ const { rootName, explorer, currentPath, outline = [], timeline = [] } = Astro.p
 <aside id="sidebar" class="sidebar" aria-label="Explorer">
   <h2 class="title">Explorer</h2>
 
-  <details class="section section--grow" open data-key="section:explorer">
+  <details class="section section--grow" open>
     <summary>{rootName}</summary>
     <nav aria-label="Arquivos do site">
       <ExplorerTree nodes={explorer} currentPath={currentPath} />
@@ -36,7 +36,7 @@ const { rootName, explorer, currentPath, outline = [], timeline = [] } = Astro.p
   </details>
 
   {outline.length > 0 && (
-    <details class="section" open data-key="section:outline">
+    <details class="section" open>
       <summary>Outline</summary>
       <nav aria-label="Seções desta página">
         <ul role="list">
@@ -53,7 +53,7 @@ const { rootName, explorer, currentPath, outline = [], timeline = [] } = Astro.p
   )}
 
   {timeline.length > 0 && (
-    <details class="section" open data-key="section:timeline">
+    <details class="section" open>
       <summary>Timeline</summary>
       <ul role="list">
         {timeline.map((t) => (
