@@ -1,0 +1,71 @@
+---
+/** Troca de idioma na title bar: um link por idioma, o atual destacado. */
+import type { Locale } from '../../core/domain/locale';
+import { ui } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  alternates: { locale: Locale; href: string }[];
+}
+
+const { locale, alternates } = Astro.props;
+---
+
+{alternates.length > 1 && (
+  <nav class="lang" aria-label={ui[locale].language}>
+    <ul role="list">
+      {alternates.map((a) => (
+        <li>
+          <a
+            href={a.href}
+            hreflang={ui[a.locale].htmlLang}
+            lang={ui[a.locale].htmlLang}
+            title={ui[a.locale].languageName}
+            aria-current={a.locale === locale ? 'true' : undefined}
+          >
+            {a.locale.toUpperCase()}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<style>
+  .lang {
+    justify-self: end;
+  }
+
+  ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--color-border);
+  }
+
+  li + li {
+    border-left: 1px solid var(--color-border);
+  }
+
+  a {
+    display: block;
+    min-width: 2.25rem;
+    padding: 0 var(--space-2);
+    color: var(--color-fg);
+    font-family: var(--font-mono);
+    line-height: 1.5rem;
+    text-align: center;
+    text-decoration: none;
+    border: 1px solid transparent;
+  }
+
+  a:hover {
+    border: 1px dashed var(--color-active);
+  }
+
+  a[aria-current='true'] {
+    border: 1px solid var(--color-active);
+    font-weight: 700;
+  }
+</style>

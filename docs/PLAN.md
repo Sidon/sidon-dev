@@ -144,7 +144,9 @@ Testes de navegador (Playwright + axe, WCAG 2.2 AA) já entram aqui, em `e2e/`, 
 - [x] Páginas: `sobre.md` (home), `experiencia/<empresa>`, `projetos/<projeto>`, `formacao`, `skills` (renderizado como `skills.json`), geradas por uma rota curinga a partir do serviço de rotas do core
 - [x] Explorer gerado por um serviço do `core` a partir do repositório (não escrito à mão), com testes
 - [x] Troca de idioma na status bar, mantendo a página equivalente; `hreflang` no `<head>`
-- [ ] Botão para baixar o currículo em PDF (gerado ou estático)
+- [ ] Botão para baixar o currículo em PDF. **Pendente, decisão do Sidon.** Gerar no build da Cloudflare não é viável (não há navegador lá). Opções:
+  - página de impressão com estilo próprio e botão "Salvar como PDF" (sempre atualizada; recomendada)
+  - PDF gerado localmente com Playwright e versionado em `public/` (arquivo pronto, mas pode ficar desatualizado)
 
 URLs: português na raiz (`/`, `/experiencia/petrobras`) e inglês em `/en` (`/en/experience/petrobras`). O mesmo slug nos dois idiomas.
 

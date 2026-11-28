@@ -72,3 +72,15 @@ test('nenhum link interno está quebrado, nos dois idiomas', async ({ page, requ
   // 2 idiomas × (sobre + 9 experiências + 6 projetos + formação + skills) = 36.
   expect(seen.size).toBeGreaterThanOrEqual(36);
 });
+
+test('a troca de idioma na title bar aparece em desktop e celular', async ({ page }) => {
+  await page.goto('/projetos/oidc-sso');
+  const nav = page.getByRole('navigation', { name: 'Idioma' });
+  await expect(nav).toBeVisible();
+  await expect(nav.locator('[aria-current="true"]')).toHaveText('PT');
+  await nav.getByRole('link', { name: 'EN' }).click();
+  await expect(page).toHaveURL(/\/en\/projects\/oidc-sso$/);
+  await expect(
+    page.getByRole('navigation', { name: 'Language' }).locator('[aria-current="true"]'),
+  ).toHaveText('EN');
+});

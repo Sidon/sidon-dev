@@ -7,6 +7,7 @@ import type { EditorTab, ExplorerNode, StatusItem } from '../../core/domain/work
 import ActivityBar from '../components/ActivityBar.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import EditorTabs from '../components/EditorTabs.astro';
+import LanguageSwitch from '../components/LanguageSwitch.astro';
 import Sidebar, { type OutlineItem, type TimelineItem } from '../components/Sidebar.astro';
 import StatusBar from '../components/StatusBar.astro';
 import { ui } from '../i18n';
@@ -74,6 +75,7 @@ const pageTitle = `${title} · ${siteName}`;
           <span>{siteName}</span>
         </a>
         <p class="command-center">{pageTitle}</p>
+        <LanguageSwitch locale={locale} alternates={alternates} />
       </header>
 
       <ActivityBar t={t} githubUrl={githubUrl} />
@@ -229,7 +231,7 @@ const pageTitle = `${title} · ${siteName}`;
     }
 
     .titlebar {
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr auto;
     }
 
     /* Drawer: por padrão escondido no celular. */
