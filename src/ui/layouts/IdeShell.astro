@@ -1,4 +1,6 @@
 ---
+import { ClientRouter } from 'astro:transitions';
+
 import '../styles/base.css';
 import '../styles/markdown.css';
 
@@ -43,7 +45,7 @@ const currentPath = Astro.url.pathname;
 const pageTitle = `${title} · ${siteName}`;
 ---
 
-<html lang={lang}>
+<html lang={lang} transition:animate="none">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -52,6 +54,11 @@ const pageTitle = `${title} · ${siteName}`;
     <meta name="theme-color" content="#000000" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{pageTitle}</title>
+    <!--
+      Navegação sem recarregar: o clique num link troca só o documento, sem
+      reiniciar o navegador. Sem animação, como trocar de aba no VS Code.
+    -->
+    <ClientRouter />
   </head>
   <body>
     <a class="skip-link" href="#conteudo">
@@ -91,47 +98,69 @@ const pageTitle = `${title} · ${siteName}`;
     <script>
       // Liga e desliga a sidebar. Sem JS, o padrão do CSS vale:
       // visível no desktop, escondida no celular.
-      const shell = document.querySelector<HTMLElement>('[data-shell]');
-      const sidebar = document.getElementById('sidebar');
-      const toggles = document.querySelectorAll<HTMLButtonElement>('[data-toggle-sidebar]');
+      //
+      // Com o ClientRouter este script roda uma vez só, mas o DOM é trocado
+      // a cada navegação. Por isso os elementos são buscados na hora e os
+      // eventos ficam no document (delegação).
       const mobile = window.matchMedia('(max-width: 47.99rem)');
 
+      const shell = () => document.querySelector<HTMLElement>('[data-shell]');
+      const sidebar = () => document.getElementById('sidebar');
+      const toggles = () => document.querySelectorAll<HTMLButtonElement>('[data-toggle-sidebar]');
+
       function isOpen() {
-        return !!sidebar && getComputedStyle(sidebar).display !== 'none';
+        const el = sidebar();
+        return !!el && getComputedStyle(el).display !== 'none';
       }
 
       function sync() {
         const open = String(isOpen());
-        toggles.forEach((b) => b.setAttribute('aria-expanded', open));
+        toggles().forEach((b) => b.setAttribute('aria-expanded', open));
       }
 
       function setOpen(open: boolean) {
-        if (!shell) return;
-        shell.dataset.sidebar = open ? 'open' : 'closed';
+        const el = shell();
+        if (!el) return;
+        el.dataset.sidebar = open ? 'open' : 'closed';
         sync();
       }
 
-      toggles.forEach((b) => b.addEventListener('click', () => setOpen(!isOpen())));
+      document.addEventListener('click', (e) => {
+        const target = e.target as Element;
+        if (target.closest('[data-toggle-sidebar]')) setOpen(!isOpen());
+        // No celular, escolher um arquivo fecha o drawer.
+        else if (mobile.matches && target.closest('#sidebar a')) setOpen(false);
+      });
 
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && mobile.matches && isOpen()) {
           setOpen(false);
-          toggles[0]?.focus();
+          toggles()[0]?.focus();
         }
       });
 
       // Ao cruzar o breakpoint, volta ao padrão daquele tamanho de tela.
       mobile.addEventListener('change', () => {
-        delete shell?.dataset.sidebar;
+        delete shell()?.dataset.sidebar;
         sync();
       });
 
-      // No celular, escolher um arquivo fecha o drawer.
-      sidebar?.addEventListener('click', (e) => {
-        if (mobile.matches && (e.target as Element).closest('a')) setOpen(false);
+      // Antes de trocar a página, leva o estado do workbench para a nova:
+      // pastas abertas ou fechadas e, no desktop, a sidebar fechada.
+      document.addEventListener('astro:before-swap', (e) => {
+        const next = e.newDocument;
+        document.querySelectorAll<HTMLDetailsElement>('#sidebar details[data-key]').forEach((d) => {
+          const twin = next.querySelector<HTMLDetailsElement>(
+            `#sidebar details[data-key="${CSS.escape(d.dataset.key ?? '')}"]`,
+          );
+          if (twin) twin.open = d.open;
+        });
+        const state = shell()?.dataset.sidebar;
+        const nextShell = next.querySelector<HTMLElement>('[data-shell]');
+        if (nextShell && state && !mobile.matches) nextShell.dataset.sidebar = state;
       });
 
-      sync();
+      document.addEventListener('astro:page-load', sync);
     </script>
   </body>
 </html>

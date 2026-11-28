@@ -8,4 +8,7 @@ export default defineConfig({
   // serve esse arquivo em /blog/post sem redirecionar.
   trailingSlash: 'never',
   build: { format: 'file' },
+  // Baixa a página do link quando o mouse passa por cima (ou o foco chega nele),
+  // para que o clique já encontre o HTML pronto.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
 });

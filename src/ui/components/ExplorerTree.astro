@@ -7,9 +7,11 @@ interface Props {
   nodes: ExplorerNode[];
   currentPath: string;
   depth?: number;
+  /** Caminho da pasta pai, usado como chave para manter pastas abertas entre páginas. */
+  parent?: string;
 }
 
-const { nodes, currentPath, depth = 0 } = Astro.props;
+const { nodes, currentPath, depth = 0, parent = '' } = Astro.props;
 const indent = `--depth: ${depth}`;
 ---
 
@@ -17,14 +19,19 @@ const indent = `--depth: ${depth}`;
   {nodes.map((node) =>
     node.kind === 'folder' ? (
       <li>
-        <details open={node.open}>
+        <details open={node.open} data-key={`folder:${parent}/${node.name}`}>
           <summary class="row" style={indent}>
             <span class="chevron">
               <Icon name="chevron-right" />
             </span>
             {node.name}
           </summary>
-          <Astro.self nodes={node.children} currentPath={currentPath} depth={depth + 1} />
+          <Astro.self
+            nodes={node.children}
+            currentPath={currentPath}
+            depth={depth + 1}
+            parent={`${parent}/${node.name}`}
+          />
         </details>
       </li>
     ) : (
