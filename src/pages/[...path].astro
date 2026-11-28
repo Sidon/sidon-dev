@@ -1,0 +1,212 @@
+---
+/**
+ * Todas as páginas do currículo, nos dois idiomas. As URLs vêm do serviço de
+ * rotas do core (`hrefFor`), então a troca de idioma sempre acha a página
+ * equivalente.
+ */
+import type { GetStaticPaths } from 'astro';
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+
+import { renderBody } from '../adapters/content/render';
+import { LOCALES, type Locale } from '../core/domain/locale';
+import {
+  orphanProjects,
+  projectsOf,
+  skillsDocument,
+  sortCertifications,
+  sortEducation,
+  sortExperiences,
+  sortProjects,
+  sortPublications,
+} from '../core/services/resume';
+import { hrefFor, type PageRef } from '../core/services/routes';
+import { allPages } from '../core/services/workbench';
+import { GITHUB_URL, LINKEDIN_URL } from '../site.config';
+import { ui } from '../ui/i18n';
+import IdeShell from '../ui/layouts/IdeShell.astro';
+import AboutView from '../ui/views/AboutView.astro';
+import EducationView from '../ui/views/EducationView.astro';
+import ExperienceView from '../ui/views/ExperienceView.astro';
+import ProjectView from '../ui/views/ProjectView.astro';
+import SkillsView from '../ui/views/SkillsView.astro';
+import { repo, shellProps } from './_shell';
+
+export const getStaticPaths = (async () => {
+  const paths = [];
+  for (const locale of LOCALES) {
+    const [experiences, projects] = await Promise.all([
+      repo.experiences(locale),
+      repo.projects(locale),
+    ]);
+    const orphans = orphanProjects(projects, experiences);
+    if (orphans.length > 0) {
+      const list = orphans.map((p) => `${locale}/${p.slug} → ${p.experience}`).join(', ');
+      throw new Error(`Projetos apontando para experiência inexistente: ${list}`);
+    }
+    for (const ref of await allPages(repo, locale)) {
+      const href = hrefFor(locale, ref);
+      paths.push({
+        params: { path: href === '/' ? undefined : href.slice(1) },
+        props: { locale, ref },
+      });
+    }
+  }
+  return paths;
+}) satisfies GetStaticPaths;
+
+interface Props {
+  locale: Locale;
+  ref: PageRef;
+}
+
+const { locale, ref } = Astro.props;
+const t = ui[locale];
+const shell = await shellProps(locale, ref);
+const [profile, experiences, projects] = await Promise.all([
+  repo.profile(locale),
+  repo.experiences(locale).then(sortExperiences),
+  repo.projects(locale),
+]);
+const orderedProjects = sortProjects(projects, experiences);
+
+// Ids das seções geradas pelas views, para o Outline.
+const ids = {
+  experience: locale === 'pt' ? 'experiencia' : 'experience',
+  projects: locale === 'pt' ? 'projetos' : 'projects',
+  links: 'links',
+  publications: locale === 'pt' ? 'publicacoes' : 'publications',
+  certifications: locale === 'pt' ? 'certificacoes' : 'certifications',
+  languages: locale === 'pt' ? 'idiomas' : 'languages',
+};
+
+const toOutline = (headings: { depth: number; slug: string; text: string }[]) =>
+  headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+---
+
+{ref.kind === 'about' &&
+  (async () => {
+    const { Content, headings } = await renderBody('profile', locale);
+    const outline = [
+      ...toOutline(headings),
+      { text: t.experience, slug: ids.experience, depth: 2 },
+      { text: t.projects, slug: ids.projects, depth: 2 },
+      { text: t.links, slug: ids.links, depth: 2 },
+    ];
+    return (
+      <IdeShell
+        {...shell}
+        title={shell.fileName}
+        description={t.aboutDescription}
+        outline={outline}
+      >
+        <AboutView
+          locale={locale}
+          profile={profile}
+          experiences={experiences}
+          projects={orderedProjects}
+          sectionIds={ids}
+          links={[
+            { label: 'LinkedIn', href: LINKEDIN_URL },
+            { label: 'GitHub', href: 'https://github.com/Sidon' },
+            { label: t.sourceCode, href: GITHUB_URL },
+          ]}
+        >
+          <Content />
+        </AboutView>
+      </IdeShell>
+    );
+  })()}
+
+{ref.kind === 'experience' &&
+  (async () => {
+    const experience = experiences.find((e) => e.slug === ref.slug)!;
+    const related = projectsOf(ref.slug, projects);
+    const { Content, headings } = await renderBody('experience', locale, ref.slug);
+    const outline = [
+      ...toOutline(headings),
+      ...(related.length > 0 ? [{ text: t.relatedProjects, slug: ids.projects, depth: 2 }] : []),
+    ];
+    return (
+      <IdeShell
+        {...shell}
+        title={shell.fileName}
+        description={`${experience.role}, ${experience.company}`}
+        outline={outline}
+      >
+        <ExperienceView
+          locale={locale}
+          experience={experience}
+          projects={related}
+          projectsId={ids.projects}
+        >
+          <Content />
+        </ExperienceView>
+      </IdeShell>
+    );
+  })()}
+
+{ref.kind === 'project' &&
+  (async () => {
+    const project = projects.find((p) => p.slug === ref.slug)!;
+    const experience = experiences.find((e) => e.slug === project.experience)!;
+    const { Content, headings } = await renderBody('projects', locale, ref.slug);
+    return (
+      <IdeShell
+        {...shell}
+        title={shell.fileName}
+        description={project.title}
+        outline={toOutline(headings)}
+      >
+        <ProjectView locale={locale} project={project} experience={experience}>
+          <Content />
+        </ProjectView>
+      </IdeShell>
+    );
+  })()}
+
+{ref.kind === 'education' &&
+  (async () => {
+    const [education, publications, certifications] = await Promise.all([
+      repo.education(locale).then(sortEducation),
+      repo.publications(locale).then(sortPublications),
+      repo.certifications().then(sortCertifications),
+    ]);
+    const bodies: Record<string, AstroComponentFactory> = {};
+    for (const e of education) {
+      const r = await renderBody('education', locale, e.slug);
+      if (r.hasBody) bodies[`education:${e.slug}`] = r.Content;
+    }
+    for (const p of publications) {
+      const r = await renderBody('publications', locale, p.slug);
+      if (r.hasBody) bodies[`publication:${p.slug}`] = r.Content;
+    }
+    const outline = [
+      { text: t.publications, slug: ids.publications, depth: 2 },
+      { text: t.certifications, slug: ids.certifications, depth: 2 },
+      { text: t.languages, slug: ids.languages, depth: 2 },
+    ];
+    return (
+      <IdeShell
+        {...shell}
+        title={shell.fileName}
+        description={t.educationDescription}
+        outline={outline}
+      >
+        <EducationView
+          locale={locale}
+          profile={profile}
+          education={education}
+          publications={publications}
+          certifications={certifications}
+          sectionIds={ids}
+          bodies={bodies}
+        />
+      </IdeShell>
+    );
+  })()}
+
+{ref.kind === 'skills' && (
+  <IdeShell {...shell} title={shell.fileName} description={t.skillsDescription}>
+    <SkillsView document={skillsDocument(profile)} label={t.skills} />
+  </IdeShell>
+)}

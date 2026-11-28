@@ -57,18 +57,18 @@ Regras:
 
 ## Onde estamos
 
-| Etapa                                 | Estado                                                                                          |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| 0. Decisões e preparação              | Em andamento: faltam idioma das URLs, foto e links, ideias de posts e divergências do currículo |
-| 1. Fundação e deploy                  | Concluída                                                                                       |
-| 2. Design system e shell da IDE       | Concluída                                                                                       |
-| 3. Conteúdo do currículo              | Pendente                                                                                        |
-| 4. Blog                               | Pendente                                                                                        |
-| 5. Interatividade de IDE              | Pendente                                                                                        |
-| 6. SEO e compartilhamento             | Pendente                                                                                        |
-| 7. Qualidade e testes                 | Pendente                                                                                        |
-| 8. Lançamento                         | Pendente                                                                                        |
-| 9. Fase 2: chat RAG sobre o currículo | Futuro                                                                                          |
+| Etapa                                 | Estado                                                                         |
+| ------------------------------------- | ------------------------------------------------------------------------------ |
+| 0. Decisões e preparação              | Em andamento: faltam foto e links, ideias de posts e divergências do currículo |
+| 1. Fundação e deploy                  | Concluída                                                                      |
+| 2. Design system e shell da IDE       | Concluída                                                                      |
+| 3. Conteúdo do currículo              | Em andamento: falta o PDF; texto em PT precisa de revisão                      |
+| 4. Blog                               | Pendente                                                                       |
+| 5. Interatividade de IDE              | Pendente                                                                       |
+| 6. SEO e compartilhamento             | Pendente                                                                       |
+| 7. Qualidade e testes                 | Pendente                                                                       |
+| 8. Lançamento                         | Pendente                                                                       |
+| 9. Fase 2: chat RAG sobre o currículo | Futuro                                                                         |
 
 ---
 
@@ -78,7 +78,7 @@ Regras:
 
 - [x] Domínio: `sidon.dev` (já existe; registro na Squarespace, DNS e site atual na Netlify). O conteúdo atual será descartado
 - [x] Repositório no GitHub: [Sidon/sidon-dev](https://github.com/Sidon/sidon-dev), público
-- [ ] Idioma padrão do site (PT ou EN) e estratégia de URL (`/` + `/en`, ou `/pt` + `/en`)
+- [x] Idioma padrão do site e estratégia de URL: PT em `/`, EN em `/en`
 - [ ] Revisar o conteúdo do currículo (pendências anotadas em `ltd_/notas.md`)
 - [ ] Foto de perfil e links públicos (LinkedIn, GitHub, e-mail de contato público)
 - [ ] Definir 2 ou 3 ideias de primeiros posts
@@ -137,16 +137,18 @@ Testes de navegador (Playwright + axe, WCAG 2.2 AA) já entram aqui, em `e2e/`, 
 
 **Objetivo:** o currículo inteiro dentro do site, em PT e EN.
 
-- [ ] Tipos de domínio em `core/domain` e a porta `ContentRepository` em `core/ports`
-- [ ] Content Collections com schema Zod: `experience`, `projects`, `education`, `certifications`, `publications`
-- [ ] `AstroContentRepository` (mapeia as coleções para os tipos de domínio) e `InMemoryContentRepository` (testes)
-- [ ] Migrar o conteúdo de `ltd_/curriculo_linkedin_sidon_duarte_en.md` (e da versão PT) para arquivos separados
-- [ ] Páginas: `sobre.md` (home), `experiencia/<empresa>`, `projetos/<projeto>`, `formacao`, `skills` (renderizado como `skills.json`)
-- [ ] Explorer gerado por um serviço do `core` a partir do repositório (não escrito à mão), com testes
-- [ ] Troca de idioma na status bar, mantendo a página equivalente
+- [x] Tipos de domínio em `core/domain` e a porta `ContentRepository` em `core/ports`
+- [x] Content Collections com schema Zod: `profile`, `experience`, `projects`, `education`, `certifications`, `publications`
+- [x] `AstroContentRepository` (mapeia as coleções para os tipos de domínio) e `InMemoryContentRepository` (testes)
+- [x] Migrar o conteúdo de `ltd_/curriculo_linkedin_sidon_duarte_en.md` para arquivos separados; a versão PT foi traduzida do inglês e precisa de revisão
+- [x] Páginas: `sobre.md` (home), `experiencia/<empresa>`, `projetos/<projeto>`, `formacao`, `skills` (renderizado como `skills.json`), geradas por uma rota curinga a partir do serviço de rotas do core
+- [x] Explorer gerado por um serviço do `core` a partir do repositório (não escrito à mão), com testes
+- [x] Troca de idioma na status bar, mantendo a página equivalente; `hreflang` no `<head>`
 - [ ] Botão para baixar o currículo em PDF (gerado ou estático)
 
-**Pronto quando:** todo o conteúdo do currículo está navegável nos dois idiomas, sem link quebrado.
+URLs: português na raiz (`/`, `/experiencia/petrobras`) e inglês em `/en` (`/en/experience/petrobras`). O mesmo slug nos dois idiomas.
+
+**Pronto quando:** todo o conteúdo do currículo está navegável nos dois idiomas, sem link quebrado (verificado por um teste e2e que percorre todos os links internos).
 
 ## Etapa 4: blog
 

@@ -1,14 +1,16 @@
 ---
+import type { UiStrings } from '../i18n';
 import Icon from './Icon.astro';
 
 interface Props {
+  t: UiStrings;
   githubUrl?: string;
 }
 
-const { githubUrl } = Astro.props;
+const { t, githubUrl } = Astro.props;
 ---
 
-<nav class="activitybar" aria-label="Barra de atividades">
+<nav class="activitybar" aria-label={t.activityBar}>
   <ul role="list">
     <li>
       <button
@@ -17,22 +19,22 @@ const { githubUrl } = Astro.props;
         data-toggle-sidebar
         aria-controls="sidebar"
         aria-expanded="true"
-        title="Explorer"
+        title={t.explorer}
       >
-        <Icon name="files" size={24} label="Explorer" />
+        <Icon name="files" size={24} label={t.explorer} />
       </button>
     </li>
     <li>
-      <button type="button" class="item" aria-disabled="true" title="Busca (em breve)">
-        <Icon name="search" size={24} label="Busca (em breve)" />
+      <button type="button" class="item" aria-disabled="true" title={t.search}>
+        <Icon name="search" size={24} label={t.search} />
       </button>
     </li>
   </ul>
   {githubUrl && (
     <ul role="list">
       <li>
-        <a class="item" href={githubUrl} title="Código-fonte no GitHub">
-          <Icon name="github" size={24} label="Código-fonte no GitHub" />
+        <a class="item" href={githubUrl} title={t.sourceCode}>
+          <Icon name="github" size={24} label={t.sourceCode} />
         </a>
       </li>
     </ul>

@@ -1,29 +1,28 @@
 ---
-import {
-  demoExplorer,
-  demoStatus,
-  GITHUB_URL,
-  SITE_NAME,
-} from '../adapters/fixtures/demo-workbench';
 import IdeShell from '../ui/layouts/IdeShell.astro';
+import { shellProps } from './_shell';
+
+// Uma só página 404 para os dois idiomas: texto em português com resumo em inglês.
+const shell = await shellProps('pt', { kind: 'about' });
 ---
 
 <IdeShell
+  {...shell}
   title="404"
   description="Página não encontrada."
   noindex
-  siteName={SITE_NAME}
-  explorer={demoExplorer}
   tabs={[]}
-  breadcrumb={[SITE_NAME, '404']}
-  status={demoStatus}
-  githubUrl={GITHUB_URL}
+  alternates={[]}
+  breadcrumb={[shell.siteName, '404']}
 >
   <article class="markdown-body">
     <h1>404: arquivo não encontrado</h1>
     <p>O arquivo que você procura não existe ou mudou de lugar.</p>
     <p>
       <a href="/">Voltar para sobre.md</a>
+    </p>
+    <p lang="en">
+      File not found. <a href="/en">Go to about.md</a>
     </p>
   </article>
 </IdeShell>

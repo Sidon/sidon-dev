@@ -1,7 +1,17 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const pages = ['/', '/styleguide', '/nao-existe'];
+// Uma página de cada tipo, nos dois idiomas.
+const pages = [
+  '/',
+  '/en',
+  '/experiencia/petrobras',
+  '/en/projects/llm-trade-audit',
+  '/formacao',
+  '/en/skills',
+  '/styleguide',
+  '/nao-existe',
+];
 
 for (const path of pages) {
   test(`sem violações de acessibilidade (WCAG 2.2 AA): ${path}`, async ({ page }) => {

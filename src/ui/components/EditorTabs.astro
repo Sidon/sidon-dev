@@ -5,12 +5,13 @@ import FileIcon from './FileIcon.astro';
 interface Props {
   tabs: EditorTab[];
   currentPath: string;
+  label: string;
 }
 
-const { tabs, currentPath } = Astro.props;
+const { tabs, currentPath, label } = Astro.props;
 ---
 
-<nav class="tabs" aria-label="Arquivos abertos">
+<nav class="tabs" aria-label={label}>
   <ul role="list">
     {tabs.map((tab) => (
       <li>

@@ -1,0 +1,56 @@
+---
+import type { Locale } from '../../core/domain/locale';
+import { formatPeriod } from '../../core/domain/dates';
+import type { Experience, Project } from '../../core/domain/resume';
+import { hrefFor } from '../../core/services/routes';
+import Tags from '../components/Tags.astro';
+import { ui } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  experience: Experience;
+  projects: Project[];
+  projectsId: string;
+}
+
+const { locale, experience: e, projects, projectsId } = Astro.props;
+const t = ui[locale];
+---
+
+<article class="markdown-body">
+  <h1>{e.role}</h1>
+  <p class="meta">
+    <strong>{e.company}</strong>
+    {e.employer && <span>{` ${t.via} ${e.employer}`}</span>}
+    <br />
+    {e.employment} · <time datetime={e.period.start}>{formatPeriod(e.period, locale)}</time>
+    <br />
+    {e.location}
+  </p>
+
+  <slot />
+
+  <Tags items={e.skills} label={t.skills} />
+
+  {projects.length > 0 && (
+    <>
+      <h2 id={projectsId}>{t.relatedProjects}</h2>
+      <ul>
+        {projects.map((p) => (
+          <li>
+            <a href={hrefFor(locale, { kind: 'project', slug: p.slug })}>{p.title}</a>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+</article>
+
+<style>
+  .meta {
+    color: var(--color-fg-muted);
+  }
+  .meta strong {
+    color: var(--color-fg);
+  }
+</style>

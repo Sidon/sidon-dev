@@ -1,0 +1,41 @@
+# Nomes oficiais, em inglês nos dois idiomas.
+- id: opensearch-ingestion
+  name: Using Amazon OpenSearch Service for Data Ingestion
+  issuer: Educative
+  issued: '2026-04'
+- id: claude-101
+  name: 'Certificate of completion: Claude 101'
+  issuer: Anthropic
+  issued: '2026-04'
+- id: rag-langchain
+  name: Fundamentals of Retrieval-Augmented Generation with LangChain
+  issuer: Educative
+  issued: '2025-07'
+- id: aws-cloud-quest
+  name: 'AWS Cloud Quest: Cloud Practitioner'
+  issuer: Amazon Web Services (AWS)
+  issued: '2023-10'
+- id: rabbitmq
+  name: Free RabbitMQ Training Course
+  issuer: CloudAMQP
+  issued: '2023-09'
+- id: go
+  name: Programming with Google Go
+  issuer: Coursera
+  issued: '2022-10'
+- id: scientific-python
+  name: Scientific Computing with Python
+  issuer: freeCodeCamp
+  issued: '2022-05'
+- id: docker
+  name: Docker for Developers
+  issuer: Educative
+  issued: '2022-03'
+- id: js-algorithms
+  name: JavaScript Algorithms and Data Structures
+  issuer: freeCodeCamp
+  issued: '2021-09'
+- id: regression
+  name: Regression Modeling in Practice
+  issuer: Coursera
+  issued: '2016-10'

@@ -1,15 +1,10 @@
 ---
-import {
-  demoExplorer,
-  demoStatus,
-  demoTabs,
-  GITHUB_URL,
-  SITE_NAME,
-} from '../adapters/fixtures/demo-workbench';
 import Icon from '../ui/components/Icon.astro';
 import IdeShell from '../ui/layouts/IdeShell.astro';
+import { shellProps } from './_shell';
 
 // Página interna de revisão visual: fora dos buscadores (noindex).
+const shell = await shellProps('pt', { kind: 'about' });
 const colors = [
   ['--color-bg', '#000000', 'Fundo'],
   ['--color-fg', '#ffffff', 'Texto'],
@@ -41,13 +36,11 @@ const outline = [
   title="styleguide.md"
   description="Guia de estilo interno do sidon.dev."
   noindex
-  siteName={SITE_NAME}
-  explorer={demoExplorer}
-  tabs={demoTabs}
-  breadcrumb={[SITE_NAME, 'styleguide.md']}
+  {...shell}
+  tabs={[...shell.tabs, { name: 'styleguide.md', href: '/styleguide' }]}
+  alternates={[]}
+  breadcrumb={[shell.siteName, 'styleguide.md']}
   outline={outline}
-  status={demoStatus}
-  githubUrl={GITHUB_URL}
 >
   <article class="markdown-body">
     <h1>Guia de estilo</h1>

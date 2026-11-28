@@ -1,0 +1,16 @@
+---
+import { Code } from 'astro:components';
+
+interface Props {
+  document: unknown;
+  label: string;
+}
+
+const { document, label } = Astro.props;
+const json = JSON.stringify(document, null, 2);
+---
+
+<article class="markdown-body">
+  <h1 class="visually-hidden">{label}</h1>
+  <Code code={json} lang="json" theme="github-dark-high-contrast" />
+</article>

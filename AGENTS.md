@@ -6,7 +6,9 @@ Site pessoal e blog (Astro + TypeScript, hospedado na Cloudflare). O plano por e
 
 - **Arquitetura hexagonal leve.** `src/core/` é TypeScript puro (domain, ports, services) e não importa `astro:*`, `@astrojs/*`, `adapters/` nem `ui/`. `src/ui/` não importa `adapters/` nem `pages/`. As rotas em `src/pages/` ligam os adaptadores ao core. A regra é imposta pelo `eslint.config.js` e verificada por `tests/architecture/boundaries.test.ts`.
 - **Testes** unitários ficam em `tests/`, espelhando `src/`; o core é testado com Vitest, sem subir o Astro. Testes de navegador (acessibilidade e comportamento do shell) ficam em `e2e/`.
-- **UI:** componentes em `src/ui/components`, layout do workbench em `src/ui/layouts/IdeShell.astro`, tokens em `src/ui/styles/tokens.css`. Revisão visual em `/styleguide` (noindex).
+- **Conteúdo:** `src/content/<coleção>/<idioma>/<slug>.md` (schema em `src/content.config.ts`). Uma entrada nova precisa existir em `pt/` e `en/` com o mesmo slug; `tests/content/parity.test.ts` confere. Datas no frontmatter entre aspas (`'2025-01'`).
+- **Idiomas e rotas:** PT na raiz, EN em `/en`. URLs, nomes de arquivo do Explorer e página equivalente vêm de `src/core/services/routes.ts`; todas as páginas do currículo saem de `src/pages/[...path].astro`. Textos fixos da interface ficam em `src/ui/i18n.ts`.
+- **UI:** componentes em `src/ui/components`, views das páginas em `src/ui/views`, layout do workbench em `src/ui/layouts/IdeShell.astro`, tokens em `src/ui/styles/tokens.css`. Revisão visual em `/styleguide` (noindex).
 - **Ícones:** Codicons (© Microsoft, CC BY 4.0), via `src/ui/components/Icon.astro`. A atribuição aparece na status bar e no README.
 - **Gate de cada etapa**, tudo verde: `pnpm check` · `pnpm lint` · `pnpm format:check` · `pnpm test` · `pnpm build` · `pnpm test:e2e` (Playwright + axe, desktop e celular).
 - **`ltd_/`** guarda arquivos locais que não são versionados (rascunhos, notas, capturas). Nunca commitar.

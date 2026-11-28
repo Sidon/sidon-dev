@@ -4,12 +4,13 @@ import Icon from './Icon.astro';
 interface Props {
   /** Segmentos do caminho, do mais externo ao arquivo atual. */
   segments: string[];
+  label: string;
 }
 
-const { segments } = Astro.props;
+const { segments, label } = Astro.props;
 ---
 
-<nav class="breadcrumb" aria-label="Caminho do arquivo">
+<nav class="breadcrumb" aria-label={label}>
   <ol role="list">
     {segments.map((s, i) => (
       <li aria-current={i === segments.length - 1 ? 'location' : undefined}>

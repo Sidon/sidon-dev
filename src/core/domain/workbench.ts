@@ -30,6 +30,8 @@ export interface StatusItem {
   icon?: string;
   href?: string;
   title?: string;
+  /** Idioma do destino do link (seletor de idioma). */
+  hreflang?: string;
 }
 
 export type FileKind = 'markdown' | 'json' | 'other';

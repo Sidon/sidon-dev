@@ -2,18 +2,22 @@
 import '../styles/base.css';
 import '../styles/markdown.css';
 
+import type { Locale } from '../../core/domain/locale';
 import type { EditorTab, ExplorerNode, StatusItem } from '../../core/domain/workbench';
 import ActivityBar from '../components/ActivityBar.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import EditorTabs from '../components/EditorTabs.astro';
 import Sidebar, { type OutlineItem, type TimelineItem } from '../components/Sidebar.astro';
 import StatusBar from '../components/StatusBar.astro';
+import { ui } from '../i18n';
 
 export interface Props {
   title: string;
   description: string;
-  lang?: string;
+  locale: Locale;
   noindex?: boolean;
+  /** A mesma página em outros idiomas, para o hreflang. */
+  alternates?: { locale: Locale; href: string }[];
   siteName: string;
   explorer: ExplorerNode[];
   tabs: EditorTab[];
@@ -27,8 +31,9 @@ export interface Props {
 const {
   title,
   description,
-  lang = 'pt-BR',
+  locale,
   noindex = false,
+  alternates = [],
   siteName,
   explorer,
   tabs,
@@ -39,11 +44,12 @@ const {
   githubUrl,
 } = Astro.props;
 
+const t = ui[locale];
 const currentPath = Astro.url.pathname;
 const pageTitle = `${title} · ${siteName}`;
 ---
 
-<html lang={lang}>
+<html lang={t.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -52,10 +58,13 @@ const pageTitle = `${title} · ${siteName}`;
     <meta name="theme-color" content="#000000" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{pageTitle}</title>
+    {alternates.map((a) => (
+      <link rel="alternate" hreflang={ui[a.locale].htmlLang} href={new URL(a.href, Astro.site)} />
+    ))}
   </head>
   <body>
     <a class="skip-link" href="#conteudo">
-      Pular para o conteúdo
+      {t.skipLink}
     </a>
 
     <div class="shell" data-shell>
@@ -67,9 +76,10 @@ const pageTitle = `${title} · ${siteName}`;
         <p class="command-center">{pageTitle}</p>
       </header>
 
-      <ActivityBar githubUrl={githubUrl} />
+      <ActivityBar t={t} githubUrl={githubUrl} />
 
       <Sidebar
+        t={t}
         rootName={siteName}
         explorer={explorer}
         currentPath={currentPath}
@@ -78,8 +88,8 @@ const pageTitle = `${title} · ${siteName}`;
       />
 
       <div class="editor">
-        <EditorTabs tabs={tabs} currentPath={currentPath} />
-        <Breadcrumb segments={breadcrumb} />
+        <EditorTabs tabs={tabs} currentPath={currentPath} label={t.openFiles} />
+        <Breadcrumb segments={breadcrumb} label={t.filePath} />
         <main id="conteudo" class="content" tabindex="-1">
           <slot />
         </main>

@@ -1,0 +1,64 @@
+---
+import type { Locale } from '../../core/domain/locale';
+import { formatPeriod } from '../../core/domain/dates';
+import type { Experience, Profile, Project } from '../../core/domain/resume';
+import { hrefFor } from '../../core/services/routes';
+import { ui } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  profile: Profile;
+  experiences: Experience[];
+  projects: Project[];
+  links: { label: string; href: string }[];
+  sectionIds: { experience: string; projects: string; links: string };
+}
+
+const { locale, profile, experiences, projects, links, sectionIds } = Astro.props;
+const t = ui[locale];
+---
+
+<article class="markdown-body">
+  <h1>{profile.name}</h1>
+  <p class="lead">{profile.headline}</p>
+
+  <slot />
+
+  <h2 id={sectionIds.experience}>{t.experience}</h2>
+  <ul>
+    {experiences.map((e) => (
+      <li>
+        <a href={hrefFor(locale, { kind: 'experience', slug: e.slug })}>{e.company}</a>: {e.role}{' '}
+        <span class="muted">({formatPeriod(e.period, locale)})</span>
+      </li>
+    ))}
+  </ul>
+
+  <h2 id={sectionIds.projects}>{t.projects}</h2>
+  <ul>
+    {projects.map((p) => (
+      <li>
+        <a href={hrefFor(locale, { kind: 'project', slug: p.slug })}>{p.title}</a>
+      </li>
+    ))}
+  </ul>
+
+  <h2 id={sectionIds.links}>{t.links}</h2>
+  <ul>
+    {links.map((l) => (
+      <li>
+        <a href={l.href}>{l.label}</a>
+      </li>
+    ))}
+  </ul>
+</article>
+
+<style>
+  .lead {
+    color: var(--color-fg-muted);
+    font-size: 1.125rem;
+  }
+  .muted {
+    color: var(--color-fg-muted);
+  }
+</style>

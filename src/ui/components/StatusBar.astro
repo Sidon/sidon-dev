@@ -23,7 +23,13 @@ const { left, right } = Astro.props;
         return (
           <li>
             {item.href ? (
-              <a class="item" href={item.href} title={item.title}>
+              <a
+                class="item"
+                href={item.href}
+                title={item.title}
+                hreflang={item.hreflang}
+                lang={item.hreflang}
+              >
                 {content}
               </a>
             ) : (

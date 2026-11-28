@@ -1,0 +1,36 @@
+---
+import type { Locale } from '../../core/domain/locale';
+import type { Experience, Project } from '../../core/domain/resume';
+import { hrefFor } from '../../core/services/routes';
+import Tags from '../components/Tags.astro';
+import { ui } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  project: Project;
+  experience: Experience;
+}
+
+const { locale, project, experience } = Astro.props;
+const t = ui[locale];
+---
+
+<article class="markdown-body">
+  <h1>{project.title}</h1>
+  <p class="meta">
+    {t.partOf}:{' '}
+    <a href={hrefFor(locale, { kind: 'experience', slug: experience.slug })}>
+      {experience.role}, {experience.company}
+    </a>
+  </p>
+
+  <slot />
+
+  <Tags items={project.stack} label={t.stack} />
+</article>
+
+<style>
+  .meta {
+    color: var(--color-fg-muted);
+  }
+</style>

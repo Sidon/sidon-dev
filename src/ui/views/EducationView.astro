@@ -1,0 +1,107 @@
+---
+import type { Locale } from '../../core/domain/locale';
+import { formatDate, formatPeriod } from '../../core/domain/dates';
+import type { Certification, Education, Profile, Publication } from '../../core/domain/resume';
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+
+import { ui } from '../i18n';
+
+/** Componente do corpo em markdown de uma entrada (o `Content` do Astro). */
+type Body = AstroComponentFactory;
+
+interface Props {
+  locale: Locale;
+  profile: Profile;
+  education: Education[];
+  publications: Publication[];
+  certifications: Certification[];
+  sectionIds: { publications: string; certifications: string; languages: string };
+  /** Corpos por chave `education:<slug>` e `publication:<slug>`; ausente se vazio. */
+  bodies: Record<string, Body | undefined>;
+}
+
+const { locale, profile, education, publications, certifications, sectionIds, bodies } =
+  Astro.props;
+const t = ui[locale];
+---
+
+<article class="markdown-body">
+  <h1>{t.education}</h1>
+  {education.map((e) => (
+    <section>
+      <h2>{e.institution}</h2>
+      <p class="meta">
+        <strong>{e.degree}</strong>
+        {e.field && ` · ${e.field}`}
+        <br />
+        {formatPeriod(e.period, locale)}
+      </p>
+      {(() => {
+        const Body = bodies[`education:${e.slug}`];
+        return Body && <Body />;
+      })()}
+    </section>
+  ))}
+
+  <h2 id={sectionIds.publications}>{t.publications}</h2>
+  {publications.map((p) => (
+    <section>
+      <h3>{p.title}</h3>
+      <p class="meta">
+        {p.venue} · <time datetime={p.date}>{formatDate(p.date, locale)}</time>
+        {p.originalTitle && (
+          <>
+            <br />
+            {t.originalTitle}: <span lang="pt-BR">{p.originalTitle}</span>
+          </>
+        )}
+      </p>
+      {(() => {
+        const Body = bodies[`publication:${p.slug}`];
+        return Body && <Body />;
+      })()}
+    </section>
+  ))}
+
+  <h2 id={sectionIds.certifications}>{t.certifications}</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label={t.certifications}>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{t.certification}</th>
+          <th scope="col">{t.issuer}</th>
+          <th scope="col">{t.issued}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {certifications.map((c) => (
+          <tr>
+            <td lang="en">{c.name}</td>
+            <td>{c.issuer}</td>
+            <td>
+              <time datetime={c.issued}>{formatDate(c.issued, locale)}</time>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id={sectionIds.languages}>{t.languages}</h2>
+  <ul>
+    {profile.languages.map((l) => (
+      <li>
+        <strong>{l.name}</strong>: {l.level}
+      </li>
+    ))}
+  </ul>
+</article>
+
+<style>
+  .meta {
+    color: var(--color-fg-muted);
+  }
+  .meta strong {
+    color: var(--color-fg);
+  }
+</style>

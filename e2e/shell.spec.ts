@@ -13,18 +13,20 @@ test('o link "pular para o conteúdo" é o primeiro foco e leva ao conteúdo', a
   await expect(page.locator('#conteudo')).toBeFocused();
 });
 
-test('o texto antes de um link na linha seguinte mantém o espaço', async ({ page }) => {
+test('o texto depois de um link na mesma expressão mantém o espaço', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#conteudo')).toContainText('estão no repositório no GitHub');
+  await expect(page.locator('#conteudo')).toContainText(
+    'Rause Informática: Engenheiro de Software',
+  );
 });
 
 test('a página atual fica marcada no Explorer e nas abas', async ({ page }) => {
-  await page.goto('/styleguide');
+  await page.goto('/experiencia/petrobras');
   // Localizadores por CSS: no celular a sidebar começa fechada (escondida).
   const explorer = page.locator('nav[aria-label="Arquivos do site"] [aria-current="page"]');
   const tabs = page.locator('nav[aria-label="Arquivos abertos"] [aria-current="page"]');
-  await expect(explorer).toHaveText('styleguide.md');
-  await expect(tabs).toHaveText('styleguide.md');
+  await expect(explorer).toHaveText('petrobras.md');
+  await expect(tabs).toHaveText('petrobras.md');
 });
 
 test.describe('desktop', () => {
@@ -61,7 +63,7 @@ test.describe('celular', () => {
   });
 
   test('o conteúdo não tem rolagem horizontal', async ({ page }) => {
-    await page.goto('/styleguide');
+    await page.goto('/formacao');
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
     );
