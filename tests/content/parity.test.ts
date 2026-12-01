@@ -73,7 +73,7 @@ describe('blog', () => {
       .filter((f) => /\.mdx?$/.test(f))
       .map((f) => ({ slug: f.replace(/\.mdx?$/, ''), file: f }));
 
-  it('um post traduzido tem o mesmo pubDate e o mesmo draft nos idiomas', () => {
+  it('um post traduzido tem o mesmo pubDate, draft e cover nos idiomas', () => {
     const [first, ...others] = LOCALES;
     const read = (locale: string, file: string, key: string) => {
       const text = readFileSync(join(ROOT, 'blog', locale, file), 'utf8');
@@ -83,7 +83,7 @@ describe('blog', () => {
       for (const locale of others) {
         const translation = posts(locale).find((p) => p.slug === slug);
         if (!translation) continue;
-        for (const key of ['pubDate', 'draft']) {
+        for (const key of ['pubDate', 'draft', 'cover']) {
           expect(read(locale, translation.file, key), `blog/${locale}/${slug} ${key}`).toBe(
             read(first, file, key),
           );

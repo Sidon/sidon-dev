@@ -78,14 +78,23 @@ const postDate = z.string().refine(isPostDate, 'use AAAA-MM-DD');
 /** Posts: `src/content/blog/<idioma>/<slug>.md(x)`. A tradução usa o mesmo slug. */
 const blog = defineCollection({
   loader: glob({ base: './src/content/blog', pattern: '*/*.{md,mdx}' }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    pubDate: postDate,
-    updatedDate: postDate.optional(),
-    tags: z.array(z.string()).default([]),
-    draft: z.boolean().default(false),
-  }),
+  schema: ({ image }) =>
+    z
+      .object({
+        title: z.string(),
+        description: z.string(),
+        pubDate: postDate,
+        updatedDate: postDate.optional(),
+        tags: z.array(z.string()).default([]),
+        draft: z.boolean().default(false),
+        /** Imagem ao lado do título e na listagem; o arquivo fica em src/assets/blog/. */
+        cover: image().optional(),
+        coverAlt: z.string().optional(),
+      })
+      .refine((d) => !d.cover || d.coverAlt, {
+        message: 'cover precisa de coverAlt (texto alternativo)',
+        path: ['coverAlt'],
+      }),
 });
 
 const certifications = defineCollection({

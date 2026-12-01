@@ -4,6 +4,8 @@ description: 'Como construí com um agente de IA um plugin público de auditoria
 pubDate: '2026-12-01'
 tags: [ia-aplicada, claude-code, engenharia-de-software, segurança]
 draft: false
+cover: ../../../assets/blog/vulnerwise.png
+coverAlt: 'Ícone do vulnerwise: um escudo com uma árvore de dependências, com um dos nós destacado em laranja.'
 ---
 
 Se você tem pressa (ou nenhuma paciência para texto longo), aqui vai o resumo:

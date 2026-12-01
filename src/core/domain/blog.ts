@@ -4,6 +4,18 @@ import type { Locale } from './locale';
 /** Data completa, `AAAA-MM-DD`. */
 export type PostDate = string;
 
+/**
+ * Imagem do post (ex.: ícone do projeto). Mesmo formato dos metadados de
+ * imagem do Astro, para a UI otimizar sem o core conhecer o Astro.
+ */
+export interface PostImage {
+  src: string;
+  width: number;
+  height: number;
+  format: string;
+  alt: string;
+}
+
 export interface Post {
   slug: string;
   locale: Locale;
@@ -12,6 +24,7 @@ export interface Post {
   pubDate: PostDate;
   updatedDate?: PostDate;
   tags: string[];
+  cover?: PostImage;
   /** Rascunhos aparecem no servidor de desenvolvimento e nunca no build de produção. */
   draft: boolean;
   /** Palavras do texto, sem contar blocos de código. */

@@ -1,4 +1,7 @@
 ---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
 import type { Post } from '../../core/domain/blog';
 import { readingMinutes } from '../../core/domain/blog';
 import { formatDate } from '../../core/domain/dates';
@@ -27,7 +30,20 @@ const t = ui[locale];
   )}
 
   <header>
-    <h1>{post.title}</h1>
+    <div class="heading">
+      {post.cover && (
+        <Image
+          class="cover"
+          src={post.cover as ImageMetadata}
+          alt={post.cover.alt}
+          width={96}
+          height={96}
+          densities={[1, 2]}
+          loading="eager"
+        />
+      )}
+      <h1>{post.title}</h1>
+    </div>
     <p class="meta">
       {t.published} <time datetime={post.pubDate}>{formatDate(post.pubDate, locale)}</time>
       {post.updatedDate && (
@@ -117,6 +133,35 @@ const t = ui[locale];
 </script>
 
 <style>
+  .heading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: var(--space-4);
+  }
+
+  .heading h1 {
+    flex: 1;
+    margin: 0;
+    padding-bottom: var(--space-2);
+    border-bottom: 0;
+  }
+
+  .cover {
+    flex: none;
+    width: 6rem;
+    height: 6rem;
+    margin-bottom: var(--space-2);
+  }
+
+  @media (max-width: 47.99rem) {
+    .cover {
+      width: 4rem;
+      height: 4rem;
+    }
+  }
+
   .post :global(.mermaid) {
     margin: 0 0 var(--space-4);
     overflow-x: auto;

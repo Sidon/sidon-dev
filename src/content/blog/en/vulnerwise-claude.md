@@ -4,6 +4,8 @@ description: 'How I built a public vulnerability audit plugin with an AI agent: 
 pubDate: '2026-12-01'
 tags: [applied-ai, claude-code, software-engineering, security]
 draft: false
+cover: ../../../assets/blog/vulnerwise.png
+coverAlt: 'vulnerwise icon: a shield holding a dependency tree, with one node highlighted in orange.'
 ---
 
 If you are in a hurry (or have no patience for long posts), here is the short version:

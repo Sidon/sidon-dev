@@ -68,11 +68,15 @@ export class AstroContentRepository implements ContentRepository {
   }
 
   async posts(locale: Locale): Promise<Post[]> {
-    return (await ofLocale('blog', locale)).map(({ entry, slug }) => ({
-      slug,
-      locale,
-      ...entry.data,
-      words: countWords(entry.body ?? ''),
-    }));
+    return (await ofLocale('blog', locale)).map(({ entry, slug }) => {
+      const { cover, coverAlt, ...data } = entry.data;
+      return {
+        slug,
+        locale,
+        ...data,
+        cover: cover && { ...cover, alt: coverAlt ?? '' },
+        words: countWords(entry.body ?? ''),
+      };
+    });
   }
 }
