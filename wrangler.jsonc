@@ -2,6 +2,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "sidon-dev",
   "compatibility_date": "2026-11-27",
+  // Domínios (sidon.dev e www.sidon.dev) ligados como Custom Domains no painel da
+  // Cloudflare, com Redirect Rule de www para a raiz. Não são declarados aqui para
+  // o deploy automático não precisar de permissão de DNS na zona.
   // Site estático: o Worker só serve os arquivos gerados pelo `astro build`.
   "assets": {
     "directory": "./dist",

@@ -67,7 +67,7 @@ Regras:
 | 5. Interatividade de IDE              | Pendente                                                                       |
 | 6. SEO e compartilhamento             | Pendente                                                                       |
 | 7. Qualidade e testes                 | Pendente                                                                       |
-| 8. Lançamento                         | Pendente                                                                       |
+| 8. Lançamento                         | Em andamento: domínio no ar; faltam Netlify, analytics e divulgação            |
 | 9. Fase 2: chat RAG sobre o currículo | Futuro                                                                         |
 
 ---
@@ -212,12 +212,12 @@ URLs: português na raiz (`/`, `/experiencia/petrobras`) e inglês em `/en` (`/e
 
 **Objetivo:** site no ar no domínio definitivo.
 
-- [ ] Ligar `sidon.dev` ao Worker como custom domain, com redirecionamento 301 de `www` para o domínio raiz, HTTPS ativo
+- [x] Ligar `sidon.dev` ao Worker como custom domain, com redirecionamento 301 de `www` para o domínio raiz, HTTPS ativo (feito em 2026-12-01, antecipado da etapa 8; os domínios e a Redirect Rule ficam no painel da Cloudflare)
 - [ ] Apagar o site antigo na Netlify depois de confirmar que o novo está no ar
 - [ ] (Opcional) Cloudflare Email Routing para um endereço público de contato `@sidon.dev` redirecionado ao seu e-mail
 - [ ] Cloudflare Web Analytics (sem cookies, sem banner de consentimento)
 - [ ] Comentários com Giscus (opcional)
-- [ ] Primeiro post publicado
+- [x] Primeiro post publicado (2026-12-01)
 - [ ] Link do site no LinkedIn, no GitHub e na assinatura de e-mail
 - [ ] Post de lançamento no LinkedIn com link para o site
 
