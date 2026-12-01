@@ -66,3 +66,29 @@ describe('profile', () => {
     expect(files).toEqual(LOCALES.map((l) => `${l}.md`).sort());
   });
 });
+
+describe('blog', () => {
+  const posts = (locale: string) =>
+    readdirSync(join(ROOT, 'blog', locale))
+      .filter((f) => /\.mdx?$/.test(f))
+      .map((f) => ({ slug: f.replace(/\.mdx?$/, ''), file: f }));
+
+  it('um post traduzido tem o mesmo pubDate e o mesmo draft nos idiomas', () => {
+    const [first, ...others] = LOCALES;
+    const read = (locale: string, file: string, key: string) => {
+      const text = readFileSync(join(ROOT, 'blog', locale, file), 'utf8');
+      return new RegExp(`^${key}:\\s*(.+)$`, 'm').exec(text.split('---')[1] ?? '')?.[1].trim();
+    };
+    for (const { slug, file } of posts(first)) {
+      for (const locale of others) {
+        const translation = posts(locale).find((p) => p.slug === slug);
+        if (!translation) continue;
+        for (const key of ['pubDate', 'draft']) {
+          expect(read(locale, translation.file, key), `blog/${locale}/${slug} ${key}`).toBe(
+            read(first, file, key),
+          );
+        }
+      }
+    }
+  });
+});

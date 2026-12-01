@@ -9,6 +9,9 @@ const pages = [
   '/en/projects/llm-trade-audit',
   '/formacao',
   '/en/skills',
+  '/blog',
+  '/en/blog/vulnerwise-claude',
+  '/blog/tags/seguranca',
   '/styleguide',
   '/nao-existe',
 ];

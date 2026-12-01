@@ -63,7 +63,7 @@ Regras:
 | 1. Fundação e deploy                  | Concluída                                                                      |
 | 2. Design system e shell da IDE       | Concluída                                                                      |
 | 3. Conteúdo do currículo              | Em andamento: falta o PDF; texto em PT precisa de revisão                      |
-| 4. Blog                               | Pendente                                                                       |
+| 4. Blog                               | Concluída                                                                      |
 | 5. Interatividade de IDE              | Pendente                                                                       |
 | 6. SEO e compartilhamento             | Pendente                                                                       |
 | 7. Qualidade e testes                 | Pendente                                                                       |
@@ -156,16 +156,17 @@ URLs: português na raiz (`/`, `/experiencia/petrobras`) e inglês em `/en` (`/e
 
 **Objetivo:** publicar um artigo é criar um `.md` e dar push.
 
-- [ ] Coleção `blog` com schema: `title`, `description`, `pubDate`, `updatedDate?`, `tags`, `lang`, `draft`, `translationOf?`
-- [ ] Serviços no `core`, com testes: filtro de rascunhos, ordenação, agrupamento por tag e por ano, tempo de leitura, posts relacionados
-- [ ] Rascunhos (`draft: true`) aparecem em dev e nunca em produção
-- [ ] Listagem do blog (mais recentes primeiro), página do post, páginas por tag
-- [ ] Tempo de leitura e contagem de palavras exibidos na status bar
-- [ ] Explorer mostra `blog/<ano>/<post>.md`; painel "Timeline" mostra os últimos posts
-- [ ] Realce de código com tema HC e botão de copiar
-- [ ] Suporte a MDX e diagramas Mermaid
-- [ ] RSS (`/rss.xml`) por idioma
-- [ ] Template de post (`docs/post-template.md`) e um post de exemplo
+- [x] Coleção `blog` com schema: `title`, `description`, `pubDate`, `updatedDate?`, `tags`, `draft`. O idioma vem da pasta (`blog/<idioma>/<slug>.md`) e a tradução é o mesmo slug no outro idioma, como nas outras coleções
+- [x] Serviços no `core`, com testes: filtro de rascunhos, ordenação, agrupamento por tag e por ano, tempo de leitura, posts relacionados
+- [x] Rascunhos (`draft: true`) aparecem em dev e nunca em produção (o build dos testes e2e também os inclui, com `BLOG_DRAFTS=1`)
+- [x] Listagem do blog (mais recentes primeiro), página do post, páginas por tag
+- [x] Tempo de leitura e contagem de palavras exibidos na status bar
+- [x] Explorer mostra `blog/<ano>/<post>.md`; painel "Timeline" mostra os últimos posts
+- [x] Realce de código com tema HC e botão de copiar
+- [x] Suporte a MDX e diagramas Mermaid (renderizados no navegador, só nas páginas que têm diagrama)
+- [x] RSS (`/rss.xml`) por idioma
+- [x] Template de post (`docs/post-template.md`) e um post de exemplo (o do vulnerwise)
+- [x] Primeiro post publicado em 2026-12-01
 
 **Pronto quando:** um post novo criado a partir do template aparece na listagem, no RSS e no Explorer após o deploy.
 

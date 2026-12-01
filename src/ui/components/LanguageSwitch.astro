@@ -1,11 +1,12 @@
 ---
 /** Troca de idioma na title bar: um link por idioma, o atual destacado. */
 import type { Locale } from '../../core/domain/locale';
+import type { Alternate } from '../../core/domain/workbench';
 import { ui } from '../i18n';
 
 interface Props {
   locale: Locale;
-  alternates: { locale: Locale; href: string }[];
+  alternates: Alternate[];
 }
 
 const { locale, alternates } = Astro.props;

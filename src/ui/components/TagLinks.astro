@@ -1,0 +1,52 @@
+---
+/** Tags de um post, cada uma levando à página da tag. */
+import type { Locale } from '../../core/domain/locale';
+import { hrefFor } from '../../core/services/routes';
+
+interface Props {
+  locale: Locale;
+  tags: string[];
+  label: string;
+}
+
+const { locale, tags, label } = Astro.props;
+---
+
+{tags.length > 0 && (
+  <ul class="tags" role="list" aria-label={label}>
+    {tags.map((tag) => (
+      <li>
+        <a href={hrefFor(locale, { kind: 'tag', tag })}>#{tag}</a>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    margin: var(--space-2) 0;
+    padding: 0;
+  }
+
+  .tags li {
+    margin: 0;
+  }
+
+  .tags a {
+    display: inline-block;
+    padding: 0 var(--space-2);
+    border: 1px solid var(--color-border);
+    color: var(--color-code);
+    font-family: var(--font-mono);
+    font-size: var(--fs-ui);
+    text-decoration: none;
+  }
+
+  .tags a:hover {
+    border: 1px dashed var(--color-active);
+  }
+</style>

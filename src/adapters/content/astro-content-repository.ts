@@ -4,6 +4,7 @@
  */
 import { getCollection, getEntry } from 'astro:content';
 
+import { countWords, type Post } from '../../core/domain/blog';
 import type { Locale } from '../../core/domain/locale';
 import type {
   Certification,
@@ -16,7 +17,7 @@ import type {
 import type { ContentRepository } from '../../core/ports/content-repository';
 import { parseEntryId } from './entry-id';
 
-type Collection = 'experience' | 'projects' | 'education' | 'publications';
+type Collection = 'experience' | 'projects' | 'education' | 'publications' | 'blog';
 
 async function ofLocale<C extends Collection>(collection: C, locale: Locale) {
   const entries = await getCollection(collection);
@@ -64,5 +65,14 @@ export class AstroContentRepository implements ContentRepository {
 
   async certifications(): Promise<Certification[]> {
     return (await getCollection('certifications')).map((entry) => entry.data);
+  }
+
+  async posts(locale: Locale): Promise<Post[]> {
+    return (await ofLocale('blog', locale)).map(({ entry, slug }) => ({
+      slug,
+      locale,
+      ...entry.data,
+      words: countWords(entry.body ?? ''),
+    }));
   }
 }

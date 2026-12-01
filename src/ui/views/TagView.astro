@@ -1,0 +1,25 @@
+---
+import type { Locale } from '../../core/domain/locale';
+import type { TagGroup } from '../../core/services/blog';
+import { hrefFor } from '../../core/services/routes';
+import PostList from '../components/PostList.astro';
+import { ui } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  group: TagGroup;
+}
+
+const { locale, group } = Astro.props;
+const t = ui[locale];
+---
+
+<article class="markdown-body">
+  <h1>
+    {t.taggedWith} <code>#{group.tag}</code>
+  </h1>
+  <PostList locale={locale} posts={group.posts} />
+  <p>
+    <a href={hrefFor(locale, { kind: 'blog' })}>{t.allPosts}</a>
+  </p>
+</article>

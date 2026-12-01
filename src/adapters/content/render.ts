@@ -8,7 +8,7 @@ import { getEntry, render } from 'astro:content';
 import type { Locale } from '../../core/domain/locale';
 import { entryId } from './entry-id';
 
-type BodyCollection = 'profile' | 'experience' | 'projects' | 'education' | 'publications';
+type BodyCollection = 'profile' | 'experience' | 'projects' | 'education' | 'publications' | 'blog';
 
 export async function renderBody(collection: BodyCollection, locale: Locale, slug?: string) {
   const id = collection === 'profile' ? locale : entryId(locale, slug ?? '');

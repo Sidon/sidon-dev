@@ -1,0 +1,80 @@
+---
+import type { Locale } from '../../core/domain/locale';
+import type { TagGroup, YearGroup } from '../../core/services/blog';
+import { hrefFor, rssHref } from '../../core/services/routes';
+import Icon from '../components/Icon.astro';
+import PostList from '../components/PostList.astro';
+import { ui } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  years: YearGroup[];
+  tags: TagGroup[];
+  tagsId: string;
+}
+
+const { locale, years, tags, tagsId } = Astro.props;
+const t = ui[locale];
+---
+
+<article class="markdown-body">
+  <h1>{t.blog}</h1>
+  <p class="lead">
+    {t.blogDescription}{' '}
+    <a class="rss" href={rssHref(locale)}>
+      <Icon name="rss" size={14} />
+      {t.rss}
+    </a>
+  </p>
+
+  {years.length === 0 && <p>{t.noPosts}</p>}
+
+  {years.map(({ year, posts }) => (
+    <section aria-labelledby={`ano-${year}`}>
+      <h2 id={`ano-${year}`}>{year}</h2>
+      <PostList locale={locale} posts={posts} headingLevel={3} />
+    </section>
+  ))}
+
+  {tags.length > 0 && (
+    <section aria-labelledby={tagsId}>
+      <h2 id={tagsId}>{t.allTags}</h2>
+      <ul class="tag-index" role="list">
+        {tags.map((g) => (
+          <li>
+            <a href={hrefFor(locale, { kind: 'tag', tag: g.slug })}>#{g.tag}</a> ({g.posts.length})
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</article>
+
+<style>
+  .lead {
+    color: var(--color-fg-muted);
+  }
+
+  .rss {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    white-space: nowrap;
+  }
+
+  .tag-index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    list-style: none;
+    padding: 0;
+  }
+
+  .markdown-body .tag-index li + li {
+    margin-top: 0;
+  }
+
+  .tag-index a {
+    font-family: var(--font-mono);
+  }
+</style>

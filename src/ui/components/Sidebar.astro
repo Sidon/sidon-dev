@@ -1,5 +1,5 @@
 ---
-import type { ExplorerNode } from '../../core/domain/workbench';
+import type { ExplorerNode, TimelineEntry } from '../../core/domain/workbench';
 import type { UiStrings } from '../i18n';
 import ExplorerTree from './ExplorerTree.astro';
 
@@ -9,19 +9,13 @@ export interface OutlineItem {
   depth: number;
 }
 
-export interface TimelineItem {
-  title: string;
-  href: string;
-  date: string;
-}
-
 interface Props {
   t: UiStrings;
   rootName: string;
   explorer: ExplorerNode[];
   currentPath: string;
   outline?: OutlineItem[];
-  timeline?: TimelineItem[];
+  timeline?: TimelineEntry[];
 }
 
 const { t, rootName, explorer, currentPath, outline = [], timeline = [] } = Astro.props;
@@ -58,11 +52,11 @@ const { t, rootName, explorer, currentPath, outline = [], timeline = [] } = Astr
     <details class="section" open>
       <summary>{t.timeline}</summary>
       <ul role="list">
-        {timeline.map((t) => (
+        {timeline.map((entry) => (
           <li>
-            <a href={t.href}>
-              <span>{t.title}</span>
-              <time datetime={t.date}>{t.date}</time>
+            <a href={entry.href}>
+              <span>{entry.title}</span>
+              <time datetime={entry.date}>{entry.label}</time>
             </a>
           </li>
         ))}

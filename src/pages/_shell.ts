@@ -5,15 +5,26 @@
 import { AstroContentRepository } from '../adapters/content/astro-content-repository';
 import type { Locale } from '../core/domain/locale';
 import { fileKind, type StatusItem } from '../core/domain/workbench';
-import { otherLocale, type PageRef } from '../core/services/routes';
+import type { BlogOptions } from '../core/services/blog';
+import { otherLocale, rssHref, type PageRef } from '../core/services/routes';
 import { loadWorkbench } from '../core/services/workbench';
 import { GITHUB_URL, SITE_NAME } from '../site.config';
 import { ui } from '../ui/i18n';
 
 export const repo = new AstroContentRepository();
 
-export async function shellProps(locale: Locale, ref: PageRef) {
-  const wb = await loadWorkbench(repo, locale, ref);
+/**
+ * Rascunhos só no servidor de desenvolvimento e no build dos testes e2e
+ * (`BLOG_DRAFTS=1`, ver playwright.config.ts). O deploy não define essa variável.
+ * O RSS nunca inclui rascunhos.
+ */
+export const blogOptions: BlogOptions = {
+  includeDrafts: import.meta.env.DEV || process.env.BLOG_DRAFTS === '1',
+};
+
+/** `extraStatus` entra à direita, antes do tipo do arquivo (ex.: palavras e tempo de leitura). */
+export async function shellProps(locale: Locale, ref: PageRef, extraStatus: StatusItem[] = []) {
+  const wb = await loadWorkbench(repo, locale, ref, blogOptions);
   const t = ui[locale];
   const other = otherLocale(locale);
   const otherHref = wb.alternates.find((a) => a.locale === other)?.href;
@@ -23,6 +34,7 @@ export async function shellProps(locale: Locale, ref: PageRef) {
     { label: t.location, icon: 'location' },
   ];
   const right: StatusItem[] = [
+    ...extraStatus,
     { label: fileKind(wb.fileName) === 'json' ? 'JSON' : 'Markdown', title: t.fileType },
     {
       label: t.iconsCredit,
@@ -45,8 +57,10 @@ export async function shellProps(locale: Locale, ref: PageRef) {
     githubUrl: GITHUB_URL,
     explorer: wb.explorer,
     tabs: wb.tabs,
+    timeline: wb.timeline,
     breadcrumb: [SITE_NAME, ...wb.breadcrumb],
     alternates: wb.alternates,
+    rss: rssHref(locale),
     status: { left, right },
     fileName: wb.fileName,
   };

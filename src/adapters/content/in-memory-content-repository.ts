@@ -1,4 +1,5 @@
 /** Implementação em memória da porta, para testes de serviços e páginas. */
+import type { Post } from '../../core/domain/blog';
 import type { Locale } from '../../core/domain/locale';
 import type {
   Certification,
@@ -17,6 +18,7 @@ export interface InMemoryContent {
   education?: Education[];
   publications?: Publication[];
   certifications?: Certification[];
+  posts?: Post[];
 }
 
 export class InMemoryContentRepository implements ContentRepository {
@@ -46,5 +48,9 @@ export class InMemoryContentRepository implements ContentRepository {
 
   async certifications() {
     return this.content.certifications ?? [];
+  }
+
+  async posts(locale: Locale) {
+    return (this.content.posts ?? []).filter((p) => p.locale === locale);
   }
 }

@@ -1,3 +1,4 @@
+import type { Post } from '../../src/core/domain/blog';
 import type { Experience, Profile, Project } from '../../src/core/domain/resume';
 
 export function experience(slug: string, start: string, end?: string): Experience {
@@ -26,3 +27,21 @@ export const profile: Profile = {
   skills: ['Docker'],
   languages: [{ name: 'Português', level: 'Nativo' }],
 };
+
+export function post(
+  slug: string,
+  pubDate: string,
+  options: Partial<Omit<Post, 'slug' | 'pubDate'>> = {},
+): Post {
+  return {
+    slug,
+    locale: 'pt',
+    title: `Título ${slug}`,
+    description: 'Descrição',
+    pubDate,
+    tags: [],
+    draft: false,
+    words: 400,
+    ...options,
+  };
+}

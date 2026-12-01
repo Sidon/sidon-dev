@@ -1,6 +1,6 @@
 ---
 /**
- * Todas as páginas do currículo, nos dois idiomas. As URLs vêm do serviço de
+ * Todas as páginas do currículo e do blog, nos dois idiomas. As URLs vêm do serviço de
  * rotas do core (`hrefFor`), então a troca de idioma sempre acha a página
  * equivalente.
  */
@@ -8,7 +8,9 @@ import type { GetStaticPaths } from 'astro';
 import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
 
 import { renderBody } from '../adapters/content/render';
+import { readingMinutes } from '../core/domain/blog';
 import { LOCALES, type Locale } from '../core/domain/locale';
+import { postsByTag, postsByYear, relatedPosts, visiblePosts } from '../core/services/blog';
 import {
   orphanProjects,
   projectsOf,
@@ -25,11 +27,14 @@ import { GITHUB_URL, LINKEDIN_URL } from '../site.config';
 import { ui } from '../ui/i18n';
 import IdeShell from '../ui/layouts/IdeShell.astro';
 import AboutView from '../ui/views/AboutView.astro';
+import BlogIndexView from '../ui/views/BlogIndexView.astro';
 import EducationView from '../ui/views/EducationView.astro';
 import ExperienceView from '../ui/views/ExperienceView.astro';
+import PostView from '../ui/views/PostView.astro';
 import ProjectView from '../ui/views/ProjectView.astro';
 import SkillsView from '../ui/views/SkillsView.astro';
-import { repo, shellProps } from './_shell';
+import TagView from '../ui/views/TagView.astro';
+import { blogOptions, repo, shellProps } from './_shell';
 
 export const getStaticPaths = (async () => {
   const paths = [];
@@ -43,7 +48,7 @@ export const getStaticPaths = (async () => {
       const list = orphans.map((p) => `${locale}/${p.slug} → ${p.experience}`).join(', ');
       throw new Error(`Projetos apontando para experiência inexistente: ${list}`);
     }
-    for (const ref of await allPages(repo, locale)) {
+    for (const ref of await allPages(repo, locale, blogOptions)) {
       const href = hrefFor(locale, ref);
       paths.push({
         params: { path: href === '/' ? undefined : href.slice(1) },
@@ -61,12 +66,27 @@ interface Props {
 
 const { locale, ref } = Astro.props;
 const t = ui[locale];
-const shell = await shellProps(locale, ref);
-const [profile, experiences, projects] = await Promise.all([
+const [profile, experiences, projects, posts] = await Promise.all([
   repo.profile(locale),
   repo.experiences(locale).then(sortExperiences),
   repo.projects(locale),
+  repo.posts(locale).then((all) => visiblePosts(all, blogOptions)),
 ]);
+const currentPost = ref.kind === 'post' ? posts.find((p) => p.slug === ref.slug) : undefined;
+// Num post, a status bar mostra a contagem de palavras e o tempo de leitura.
+const shell = await shellProps(
+  locale,
+  ref,
+  currentPost
+    ? [
+        {
+          label: `${currentPost.words} ${currentPost.words === 1 ? t.word : t.words}`,
+          title: t.wordCount,
+        },
+        { label: `${readingMinutes(currentPost.words)} ${t.minRead}`, title: t.readingTime },
+      ]
+    : [],
+);
 const orderedProjects = sortProjects(projects, experiences);
 
 // Ids das seções geradas pelas views, para o Outline.
@@ -77,6 +97,8 @@ const ids = {
   publications: locale === 'pt' ? 'publicacoes' : 'publications',
   certifications: locale === 'pt' ? 'certificacoes' : 'certifications',
   languages: locale === 'pt' ? 'idiomas' : 'languages',
+  tags: 'tags',
+  related: locale === 'pt' ? 'relacionados' : 'related',
 };
 
 const toOutline = (headings: { depth: number; slug: string; text: string }[]) =>
@@ -210,3 +232,52 @@ const toOutline = (headings: { depth: number; slug: string; text: string }[]) =>
     <SkillsView document={skillsDocument(profile)} label={t.skills} />
   </IdeShell>
 )}
+
+{ref.kind === 'blog' &&
+  (() => {
+    const years = postsByYear(posts);
+    const tags = postsByTag(posts);
+    const outline = [
+      ...years.map((y) => ({ text: y.year, slug: `ano-${y.year}`, depth: 2 })),
+      ...(tags.length > 0 ? [{ text: t.allTags, slug: ids.tags, depth: 2 }] : []),
+    ];
+    return (
+      <IdeShell {...shell} title={t.blog} description={t.blogDescription} outline={outline}>
+        <BlogIndexView locale={locale} years={years} tags={tags} tagsId={ids.tags} />
+      </IdeShell>
+    );
+  })()}
+
+{ref.kind === 'post' &&
+  currentPost &&
+  (async () => {
+    const { Content, headings } = await renderBody('blog', locale, currentPost.slug);
+    const related = relatedPosts(currentPost, posts);
+    const outline = [
+      ...toOutline(headings),
+      ...(related.length > 0 ? [{ text: t.relatedPosts, slug: ids.related, depth: 2 }] : []),
+    ];
+    return (
+      <IdeShell
+        {...shell}
+        title={currentPost.title}
+        description={currentPost.description}
+        outline={outline}
+        noindex={currentPost.draft}
+      >
+        <PostView locale={locale} post={currentPost} related={related} relatedId={ids.related}>
+          <Content />
+        </PostView>
+      </IdeShell>
+    );
+  })()}
+
+{ref.kind === 'tag' &&
+  (() => {
+    const group = postsByTag(posts).find((g) => g.slug === ref.tag)!;
+    return (
+      <IdeShell {...shell} title={`#${group.tag}`} description={`${t.taggedWith} #${group.tag}`}>
+        <TagView locale={locale} group={group} />
+      </IdeShell>
+    );
+  })()}

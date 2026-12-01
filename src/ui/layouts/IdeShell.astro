@@ -3,12 +3,18 @@ import '../styles/base.css';
 import '../styles/markdown.css';
 
 import type { Locale } from '../../core/domain/locale';
-import type { EditorTab, ExplorerNode, StatusItem } from '../../core/domain/workbench';
+import type {
+  Alternate,
+  EditorTab,
+  ExplorerNode,
+  StatusItem,
+  TimelineEntry,
+} from '../../core/domain/workbench';
 import ActivityBar from '../components/ActivityBar.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import EditorTabs from '../components/EditorTabs.astro';
 import LanguageSwitch from '../components/LanguageSwitch.astro';
-import Sidebar, { type OutlineItem, type TimelineItem } from '../components/Sidebar.astro';
+import Sidebar, { type OutlineItem } from '../components/Sidebar.astro';
 import StatusBar from '../components/StatusBar.astro';
 import { ui } from '../i18n';
 
@@ -17,14 +23,16 @@ export interface Props {
   description: string;
   locale: Locale;
   noindex?: boolean;
-  /** A mesma página em outros idiomas, para o hreflang. */
-  alternates?: { locale: Locale; href: string }[];
+  /** A página em cada idioma: seletor de idioma e, quando `exact`, hreflang. */
+  alternates?: Alternate[];
+  /** Feed RSS do idioma. */
+  rss?: string;
   siteName: string;
   explorer: ExplorerNode[];
   tabs: EditorTab[];
   breadcrumb: string[];
   outline?: OutlineItem[];
-  timeline?: TimelineItem[];
+  timeline?: TimelineEntry[];
   status: { left: StatusItem[]; right: StatusItem[] };
   githubUrl?: string;
 }
@@ -35,6 +43,7 @@ const {
   locale,
   noindex = false,
   alternates = [],
+  rss,
   siteName,
   explorer,
   tabs,
@@ -59,9 +68,19 @@ const pageTitle = `${title} · ${siteName}`;
     <meta name="theme-color" content="#000000" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{pageTitle}</title>
-    {alternates.map((a) => (
-      <link rel="alternate" hreflang={ui[a.locale].htmlLang} href={new URL(a.href, Astro.site)} />
-    ))}
+    {alternates
+      .filter((a) => a.exact)
+      .map((a) => (
+        <link rel="alternate" hreflang={ui[a.locale].htmlLang} href={new URL(a.href, Astro.site)} />
+      ))}
+    {rss && (
+      <link
+        rel="alternate"
+        type="application/rss+xml"
+        title={`${siteName} · ${t.blog}`}
+        href={new URL(rss, Astro.site)}
+      />
+    )}
   </head>
   <body>
     <a class="skip-link" href="#conteudo">

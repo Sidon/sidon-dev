@@ -2,6 +2,7 @@
  * Modelo do "workbench": a metáfora de IDE usada para navegar pelo site.
  * Tipos puros, sem dependência de UI ou do Astro.
  */
+import type { Locale } from './locale';
 
 export interface ExplorerFolder {
   kind: 'folder';
@@ -22,6 +23,21 @@ export type ExplorerNode = ExplorerFolder | ExplorerFile;
 export interface EditorTab {
   name: string;
   href: string;
+}
+
+/** Um post no painel Timeline: `date` em ISO, `label` já formatado no idioma. */
+export interface TimelineEntry {
+  title: string;
+  href: string;
+  date: string;
+  label: string;
+}
+
+/** A página equivalente em um idioma. `exact: false` quando não há tradução e o link leva ao índice. */
+export interface Alternate {
+  locale: Locale;
+  href: string;
+  exact: boolean;
 }
 
 /** Item da status bar; com `href` vira link. */

@@ -1,3 +1,4 @@
+import type { Post } from '../domain/blog';
 import type { Locale } from '../domain/locale';
 import type {
   Certification,
@@ -21,4 +22,6 @@ export interface ContentRepository {
   education(locale: Locale): Promise<Education[]>;
   publications(locale: Locale): Promise<Publication[]>;
   certifications(): Promise<Certification[]>;
+  /** Todos os posts do idioma, rascunhos incluídos; quem filtra é o serviço do blog. */
+  posts(locale: Locale): Promise<Post[]>;
 }

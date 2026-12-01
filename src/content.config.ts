@@ -10,6 +10,7 @@ import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+import { isPostDate } from './core/domain/blog';
 import { isPartialDate } from './core/domain/dates';
 
 const partialDate = z.string().refine(isPartialDate, 'use AAAA, AAAA-MM ou AAAA-MM-DD');
@@ -72,6 +73,21 @@ const publications = defineCollection({
   }),
 });
 
+const postDate = z.string().refine(isPostDate, 'use AAAA-MM-DD');
+
+/** Posts: `src/content/blog/<idioma>/<slug>.md(x)`. A tradução usa o mesmo slug. */
+const blog = defineCollection({
+  loader: glob({ base: './src/content/blog', pattern: '*/*.{md,mdx}' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    pubDate: postDate,
+    updatedDate: postDate.optional(),
+    tags: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
 const certifications = defineCollection({
   loader: file('./src/content/certifications.yaml'),
   schema: z.object({ name: z.string(), issuer: z.string(), issued: partialDate }),
@@ -84,4 +100,5 @@ export const collections = {
   education,
   publications,
   certifications,
+  blog,
 };

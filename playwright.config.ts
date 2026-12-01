@@ -16,7 +16,7 @@ export default defineConfig({
   ],
   // Testa o build de produção, servido pelo `astro preview`.
   webServer: {
-    command: `pnpm build && pnpm preview --port ${PORT} --ignore-lock`,
+    command: `BLOG_DRAFTS=1 pnpm build && pnpm preview --port ${PORT} --ignore-lock`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: false, // sempre testa um build novo
     timeout: 120_000,
